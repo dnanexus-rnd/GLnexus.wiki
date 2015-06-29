@@ -1,0 +1,12 @@
+# GLnexus
+### Scalable datastore for genetic variation with on-demand joint genotyping
+
+**This is an early-stage DNAnexus R&D project we're developing openly. The code doesn't yet do anything useful! The following roadmap should be read in the spirit of "plans are worthless, but planning is insdispensable."**
+
+GLnexus is a new component in data processing pipelines for high-throughput genome sequencing, supporting collection of small genetic variants across millions of whole human genomes. It's a scalable solution for certain data aggregation steps which sit downstream of embarassingly parallel raw data crunching, such as short read alignment, but upstream of statistical analysis tools for refined genotype datasets. These steps include (1) unifying the representation of related sequence variants sampled in the population, (2) incrementally updating statistics used as Bayesian priors to inform joint genotyping, and (3) subsequent generation of a population-wide genotype matrix in a form convenient for further statistical analysis.
+
+Operationally, GLnexus is a datastore intended for use in a large-scale project engaged in sequencing many samples over a lengthy period. You deposit gVCF data for individual samples continuously as they're sequenced, and from time to time extract multi-sample VCF data derived from the samples deposited up to that point. For current users of the GATK, GLnexus can be viewed roughly as a scalable replacement for CombineGVCFs and GenotypeGVCFs, although it has numerous additional functions. In the future, GLnexus may furthermore evolve to incorporate more advanced graph-based data models, replacing gVCF and VCF.
+
+FIGURE GOES HERE
+
+GLnexus has been motivated by DNAnexus' experience serving our large-scale customers/partners as they contemplate future million-plus genome projects. Given cloud-scale computing resources, the raw data crunching which would occur upstream of GLnexus, embarassingly parallel across samples, looks quite tractable with existing methods. Meanwhile, approaches for statistical analysis of ever-larger genotype datasets, downstream of GLnexus, are being pursued in diverse projects such as PLINK 2, gqt, bgt, and various applications of generic scale-out data warehouses. The challenges covered by GLnexus appear underserved in contrast, and so we've set out to fill this gap.
