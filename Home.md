@@ -3,7 +3,7 @@
 
 *This is an early-stage DNAnexus R&D project we're developing openly. The code doesn't yet do anything useful! The following roadmap should be read in the spirit of "plans are worthless, but planning is insdispensable."*
 
-GLnexus is a new component in data processing pipelines for high-throughput genome sequencing, supporting collection of small genetic variants across millions of whole human genomes. It's a scalable solution for certain data aggregation steps which sit downstream of raw data crunching on short reads, but upstream of statistical analysis tools for refined genotype datasets. These steps, which can be oversimplified as "VCF merging", include:
+GLnexus is a new component in data processing pipelines for high-throughput genome sequencing, supporting collection of small genetic variants across millions of whole human genomes. It's a scalable solution for certain data aggregation steps which sit downstream of raw data crunching on short reads, but upstream of statistical analysis tools for refined genotype datasets. These steps, which can be oversimply described as "VCF merging", include:
 
 1. unifying the representation of related sequence variants sampled in the population
 1. empirically updating Bayesian priors informing joint genotyping
