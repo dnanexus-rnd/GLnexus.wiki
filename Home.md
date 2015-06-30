@@ -13,6 +13,6 @@ Operationally, GLnexus is a datastore intended for use in a large-scale project 
 
 [[media/GLnexus-system.png]]
 
-The gVCF and VCF data models are useful for now, but may be replaced in the future; more important is that we reframe joint genotyping as an easily-customizable way of rendering a rich corpus of variation data, instead of an epic batch job producing the canonical results.
+The gVCF and VCF data models are pragmatically useful for now, but may be replaced in the future; more important is that we reframe joint genotyping as an easily-customizable way of rendering a rich corpus of variation data, instead of an epic batch job producing the canonical results.
 
 GLnexus has been motivated by DNAnexus' experience serving our large-scale customers/partners as they contemplate future million-plus genome projects. Given cloud-scale computing resources, the raw data crunching which would occur upstream of GLnexus, embarassingly parallel across samples, looks quite tractable with existing methods (e.g. read mapping and variant calling up to gVCF). Meanwhile, scalable approaches for statistical analysis of genotype datasets, downstream of GLnexus, are being pursued in diverse projects such as [PLINK 2](http://www.gigasciencejournal.com/content/4/1/7), [gqt](https://github.com/ryanlayer/gqt), [bgt](https://github.com/lh3/bgt), and various applications of generic scale-out data warehouses. The challenges covered by GLnexus appear underserved in contrast, and so we've set out to fill this gap.
