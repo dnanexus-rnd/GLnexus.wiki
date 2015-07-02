@@ -52,7 +52,7 @@ FIGURE GOES HERE
 
 To slice a genomic range, we look up the overlapping buckets and iterate over the respective contiguous ranges of the key space, parsing the gVCF records into memory using also the respective headers. Efficient ingestion of new gVCF pieces into the ordered key space is the up to the database, which had better use [LSM](https://en.wikipedia.org/wiki/Log-structured_merge-tree) or similar.
 
-The gVCF ingestion process should include left-normalization.
+The gVCF ingestion process should include indel left-alignment and other simple normalizations.
 
 ### API/RPC and scale-out architecture
 
