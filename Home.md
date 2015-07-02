@@ -42,7 +42,17 @@ Observations/ideas:
 
 ### Data storage layer
 
-gVCFs should be left-normalized on ingestion.
+We need to store our corpus of gVCF data for each sample such that we can efficiently (a) slice out a given genomic range across samples and (b) incrementally add new sample gVCFs. Here's where we initially make some concessions to simplicity and wheel-nonreinvention. We store gVCF data using the VCF/BCF data model as implemented in [htslib](https://github.com/samtools/htslib) - but *not* in a pile of gVCF files. Instead, we [MacGyver htslib](https://github.com/dnanexus-rnd/GLnexus/blob/master/test/htslib_behaviors.cc) to divorce the serialization of the data model (`bcf1_t`) from the block-compressed container format (BGZF with header).
+
+We can then store individual gVCF records in another medium better supporting the aforementioned slicing operation. We're initially exploring with a write-optimized, ordered key-value store. We quite like [RocksDB](http://rocksdb.org/), which is a local storage library, but "cloud databases" like DynamoDB or Cassandra are also plausible.
+
+Each input sample gVCF file is split up into pieces based on predetermined genomic range buckets. Each piece, containing one or more individual gVCF records, is keyed by the concatenation of bucket and sample and inserted into the ordered key-value database. Records spanning multiple genomic range buckets are duplicated in each bucket. The gVCF header is squirreled away in some other part of the key space.
+
+FIGURE GOES HERE
+
+To slice a genomic range, we look up the overlapping buckets and iterate over the respective contiguous ranges of the key space, parsing the gVCF records into memory using also the respective headers. Efficient ingestion of new gVCF pieces into the ordered key space is the up to the database, which had better use [LSM](https://en.wikipedia.org/wiki/Log-structured_merge-tree) or similar.
+
+The gVCF ingestion process should include left-normalization.
 
 ### API/RPC and scale-out architecture
 
