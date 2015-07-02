@@ -1,5 +1,5 @@
 # GLnexus
-**Scalable datastore for genetic variation with on-demand joint genotyping** (GL, genotype likelihood)
+**Scalable datastore for population genome sequencing, with on-demand joint genotyping** (GL, genotype likelihood)
 
 *This is an early-stage DNAnexus R&D project we're developing openly. The code doesn't yet do anything useful! The following roadmap should be read in the spirit of "plans are worthless, but planning is insdispensable."*
 
