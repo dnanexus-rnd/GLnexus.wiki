@@ -27,7 +27,7 @@ To generate multi-sample VCF/BCF data for a specified region of the reference ge
 4. **Genotype samples** at each unified site based on the estimated allele frequencies (⇒ genotype priors), original GLs of the alleles in each gVCF, and the gVCF reference likelihood model for the additional bases in any alleles that were extended in unification. Render any allele that was pruned in the global unification as no-call or `<NON_REF>`.
 5. **Render VCF**, by which we mean serialize the results into the *logical* VCF/BCF data model and export to some other environment. (It may or may not make sense to create a "VCF file" per se.)
 
-Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast. Step 4 is embarassingly parallel over samples. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over disjoint genomic regions.
+Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast. Step 4 is embarassingly parallel over sites and/or samples. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over disjoint genomic regions.
 
 FIGURE SHOULD GO HERE
 
@@ -37,6 +37,7 @@ Observations/ideas:
 * The set of samples from which we derive unified sites may differ from the set we genotype. (reference panel)
 * The unified sites for a set of samples can be cached. The sites for a superset can be computed incrementally from the cached sites and the alleles in the additional samples.
 * We can designate a set of 'focal' samples whole original alleles we're reluctant to prune during unification, even if they're very rare.
+* The genotyping request could include some pedigree information to structure the genotype prior (slightly limitng parallelization)
 
 ### Data storage layer
 
