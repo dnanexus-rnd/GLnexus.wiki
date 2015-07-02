@@ -7,7 +7,7 @@ GLnexus is a new component in data processing pipelines for high-throughput geno
 
 1. unifying the representation of related sequence variants sampled in the population
 1. empirically updating Bayesian priors informing joint genotyping
-1. generation of a population-wide joint genotype matrix in a form convenient for statistical analysis
+1. generating a population-wide joint genotype matrix in a form convenient for statistical analysis
 
 Operationally, GLnexus is a datastore intended for use in a large-scale project engaged in sequencing many samples over months or years. You deposit [gVCF](https://www.broadinstitute.org/gatk/guide/article?id=4017) data for individual samples continuously as they're sequenced, and from time to time extract multi-sample VCF data derived from the samples deposited up to that point. The name GLnexus derives from *genotype likelihoods* being the key intermediate data conveyed in each gVCF. For current users of the GATK, GLnexus can be viewed roughly as a scalable replacement for [CombineGVCFs](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_CombineGVCFs.php) and [GenotypeGVCFs](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_GenotypeGVCFs.php), although it's intended to have numerous additional functions.
 
