@@ -21,9 +21,9 @@ GLnexus has been motivated by DNAnexus' experience serving our large-scale custo
 
 To generate multi-sample VCF/BCF data for a specified region of the reference genome, GLnexus executes the following steps. This is probably very similar to GenotypeGVCFs, although we're steadfastly not looking at its source code.
 
-1. **Discover alleles.** Find all distinct alleles overlapping the reference region, each represented by reference range and DNA sequence. Also accumulate an observation count for each allele, and heuristically retain common read-based phase sets.
+1. **Discover alleles.** Collect all distinct alleles overlapping the reference region, each represented by reference range and DNA sequence. Also accumulate an observation count for each allele, and heuristically retain common read-based phase sets.
 2. **Delineate sites.** Partition the alleles into non-overlapping "sites". Prune alleles causing excessive collapsing of otherwise-distinct sites based on some heuristics (e.g. rarity vs. length)
-3. **Unify alleles.** Within each delineated site, prepend or append reference bases to the individual alleles so that they all cover the same reference range. Join nearby alleles when possible based on read-based phase sets. Use the hard observation counts to make empirical Bayes estimates of the population allele frequencies. Prune very rare alleles in sites with excessively many.
+3. **Unify alleles.** Within each delineated site, prepend or append reference bases to the individual alleles so that they all cover the same reference range. (This step seems likely to eventually converge to a local graph model, but we'll start with something simpler and see how far we get.) Join nearby alleles when possible based on read-based phase sets. Use the hard observation counts to make empirical Bayes estimates of the population allele frequencies. Prune very rare alleles in sites with excessively many. 
 4. **Genotype samples** at each unified site based on the estimated allele frequencies (⇒ genotype priors), original GLs of the alleles in each gVCF, and the gVCF reference likelihood model for the additional bases in any alleles that were extended in unification. Render any allele that was pruned in the global unification as no-call or `<NON_REF>`.
 5. **Render VCF**, by which we mean serialize the results into the *logical* VCF/BCF data model and export to some other environment. (It may or may not make sense to create a "VCF file" per se.)
 
@@ -39,5 +39,7 @@ Observations/ideas:
 * We can designate a set of 'focal' samples whole original alleles we're reluctant to prune during unification, even if they're very rare.
 
 ### Data storage layer
+
+gVCFs should be left-normalized on ingestion.
 
 ### API/RPC and scale-out architecture
