@@ -16,3 +16,22 @@ Operationally, GLnexus is a datastore intended for use in a large-scale project 
 The gVCF and VCF data models are pragmatically useful for now, but may be replaced or augmented in the future, e.g. with [unitig alignments](https://github.com/lh3/fermikit) or [graph abstractions](https://docs.google.com/document/d/1z4oI5kc2uhszFCihH3fIGUWEDCygSjrLWKvyuSryBkw/edit?usp=sharing). More important is that we reframe joint genotyping as an easily-customizable way of rendering a rich corpus of variation data, instead of an epic batch job producing the canonical results.
 
 GLnexus has been motivated by DNAnexus' experience serving our large-scale customers/partners as they contemplate future million-plus genome projects. Given cloud-scale computing resources, the raw data crunching which would occur upstream of GLnexus, embarassingly parallel across samples, looks quite tractable with existing methods (e.g. read mapping and variant calling up to gVCF). Meanwhile, scalable approaches for statistical analysis of genotype datasets, downstream of GLnexus, are being pursued in diverse projects such as [PLINK 2](http://www.gigasciencejournal.com/content/4/1/7), [gqt](https://github.com/ryanlayer/gqt), [bgt](https://github.com/lh3/bgt), and various applications of generic scale-out data warehouses. The challenges covered by GLnexus appear underserved in contrast, and so we've set out to fill this gap.
+
+### Genotyping algorithm
+
+To generate multi-sample VCF/BCF data for a specified region of the reference genome, GLnexus executes the following steps. This is probably very similar to GenotypeGVCFs, although we're steadfastly not looking at its source code.
+
+1. **Discover alleles.** Find all distinct alleles overlapping the reference region, each represented by reference range and DNA sequence. Also accumulate an observation count for each allele, and heuristically retain common read-based phase sets.
+2. **Delineate sites.** Partition the alleles into non-overlapping "sites". Prune alleles causing excessive collapsing of otherwise-distinct sites based on some heuristics (e.g. rarity vs. length)
+3. **Unify alleles.** Within each delineated site, prepend or append reference bases to the individual alleles so that they all cover the same reference range. Join nearby alleles when possible based on read-based phase sets. Use the hard observation counts to make empirical Bayes estimates of the population allele frequencies. Prune very rare alleles in sites with excessively many.
+4. **Genotype samples** at each unified site based on the estimated allele frequencies (⇒ genotype priors), original GLs of the alleles in each gVCF, and the gVCF reference likelihood model for the additional bases in any alleles that were extended in unification. Render any allele that was pruned in the global unification as no-call or `<NON_REF>`.
+5. **Render VCF**, by which we mean serialize the results into the *logical* VCF/BCF data model and export to some other environment. (It may or may not make sense to create a "VCF file" per se.)
+
+FIGURE SHOULD GO HERE
+
+EXAMPLES SHOULD GO HERE
+
+Observations/ideas:
+* The set of samples from which we derive unified sites may differ from the set we genotype. (reference panel)
+* The unified sites for a set of samples can be cached. The sites for a superset can be computed incrementally from the cached sites and the alleles in the additional samples.
+* We can designate a set of 'focal' samples whole original alleles we're reluctant to prune during unification, even if they're very rare.
