@@ -37,10 +37,14 @@ Observations/ideas:
 * The set of samples from which we derive unified sites may differ from the set we genotype. (reference panel)
 * The unified sites for a set of samples can be cached. The sites for a superset can be computed incrementally from the cached sites and the alleles in the additional samples.
 * We can designate a set of 'focal' samples whole original alleles we're reluctant to prune during unification, even if they're very rare.
-* The genotyping request could include some pedigree information to structure the genotype prior (slightly limitng parallelization)
+* The genotyping request could include some pedigree information to structure the genotype prior (slightly limiting parallelization)
 
 ### Data storage layer
 
 gVCFs should be left-normalized on ingestion.
 
 ### API/RPC and scale-out architecture
+
+The gVCF corpus is sharded by sample and genomic region to scale out across compute nodes (assuming we stick with local storage rather than a cloud datastore). TBD the means of orchestrating the parallel genotyping algorithm across nodes. First thought, a bunch of RPCs with Thrift or gRPC from a coordinator node, but we need to evaluate various possibilities. As much core functionality as possible is baked into this C++ library (libglnexus), so the orchestration layer should be a fairly light separated concern.
+
+With a web-based RPC protocol, federated allele discovery and genotyping is not out of the question.
