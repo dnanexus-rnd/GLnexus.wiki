@@ -27,7 +27,7 @@ To generate multi-sample VCF/BCF data for a specified region of the reference ge
 4. **Genotype samples** at each unified site based on the estimated allele frequencies (⇒ genotype priors), original GLs of the alleles in each gVCF, and the gVCF reference likelihood model for the additional bases in any alleles that were extended in unification. Render any allele that was pruned in the global unification as no-call or `<NON_REF>`.
 5. **Render VCF**, by which we mean serialize the results into the *logical* VCF/BCF data model and export to some other environment. (It may or may not make sense to create a "VCF file" per se.)
 
-Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast. Step 4 is embarassingly parallel over samples. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over genomic regions.
+Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast. Step 4 is embarassingly parallel over samples. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over disjoint genomic regions.
 
 FIGURE SHOULD GO HERE
 
