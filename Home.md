@@ -37,3 +37,7 @@ Observations/ideas:
 * The set of samples from which we derive unified sites may differ from the set we genotype. (reference panel)
 * The unified sites for a set of samples can be cached. The sites for a superset can be computed incrementally from the cached sites and the alleles in the additional samples.
 * We can designate a set of 'focal' samples whole original alleles we're reluctant to prune during unification, even if they're very rare.
+
+### Data storage layer
+
+### API/RPC and scale-out architecture
