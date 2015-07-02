@@ -56,6 +56,6 @@ The gVCF ingestion process should include indel left-alignment and other simple 
 
 ### API/RPC and scale-out architecture
 
-The gVCF corpus is sharded by sample and genomic region to scale out across compute nodes (assuming we stick with local storage rather than a cloud datastore). TBD the means of orchestrating the parallel genotyping algorithm across nodes. First thought, a bunch of RPCs with Thrift or gRPC from a coordinator node, but we need to evaluate various possibilities. As much core functionality as possible is baked into this C++ library (libglnexus), so the orchestration layer should be a fairly light separated concern.
+The gVCF corpus can be sharded by sample and coarse genomic region to scale out across compute nodes (assuming we stick with local storage rather than a cloud datastore abstracting the sharding). TBD, the means of orchestrating the parallel genotyping algorithm across nodes. First thought: a bunch of RPCs with Thrift or gRPC from a coordinator node, but we need to evaluate various possibilities. As much core functionality as possible is baked into this C++ library (libglnexus), so the orchestration layer should be a fairly light, separated concern.
 
 The web-friendly RPC protocol we have postulated immediately suggests a possible mechanism for federated variant discovery and genotyping across projects/sites/institutions/clouds.
