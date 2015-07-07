@@ -15,7 +15,7 @@
    id="svg2"
    version="1.1"
    inkscape:version="0.91 r13725"
-   sodipodi:docname="allele_unification.svg"
+   sodipodi:docname="GLnexus-allele-unification.svg"
    inkscape:export-filename="/home/mlin/dx/GLnexus/allele_unification.png"
    inkscape:export-xdpi="90"
    inkscape:export-ydpi="90">
@@ -356,7 +356,7 @@
          x="112.87265"
          y="411.52472"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:25px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
-         id="tspan4362-1">22 110 T   <tspan
+         id="tspan4362-1">22 100 T   <tspan
    style="fill:#000080"
    id="tspan4662">C</tspan><tspan
    style="fill:#008000"
@@ -365,7 +365,7 @@
          x="112.87265"
          y="442.77472"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:25px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
-         id="tspan4658">22 100 AGC <tspan
+         id="tspan4658">22 110 AGC <tspan
    style="fill:#000080"
    id="tspan4573">GGC,GTC,AGA,AG</tspan><tspan
    style="fill:#008000"
