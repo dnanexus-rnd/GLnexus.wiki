@@ -37,7 +37,7 @@ FURTHER EXAMPLES GO HERE
 
 Observations/ideas:
 * We can cache the unified sites for a set of samples. And most of the time, we can incrementally compute the sites for a superset from the cached sites and the alleles in the additional samples.
-* We may derive unified sites from a different set of samples than we actually genotype. (reference panel)
+* We may derive unified alleles from a different set of samples than we actually genotype (i.e. a reference panel), or the request may even supply a desired allele set.
 * The request may designate a set of 'focal' samples whose original alleles we're reluctant to prune during unification, even if they're very rare.
 * The request may include a pedigree for a subset of samples to structure the genotype prior. For example, the priors for a focal trio can be structured to simultaneously incorporate population allele frequencies and to penalize Mendelian inconsistencies.
 * Further elaboration of the allele unification algorithm seems likely to converge to a local graph model, in the fullness of time - but we'll start with the simpler linear approach outlined above, and prune what we can't handle.
