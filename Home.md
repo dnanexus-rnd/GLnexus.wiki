@@ -27,9 +27,9 @@ To generate multi-sample VCF/BCF data for a specified region of the reference ge
 4. **Genotype samples** at each unified site using a Bayesian calculation on the estimated allele frequencies (⇒ genotype priors), original GLs of the alleles in each gVCF, and the gVCF reference likelihood model for the additional bases in padded alleles. Render any allele that was pruned in the global unification as some appropriate symbolic allele.
 5. **Render VCF**, by which we mean serialize the results into the *logical* VCF/BCF data model and export to some other environment. (It may or may not make sense to create a "VCF file" per se.)
 
-Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast as they deal only with sample-independent allele lists. Step 4 is embarassingly parallel over samples and/or sites. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over disjoint genomic regions.
+<img src="https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/media/GLnexus-allele-unification.png" width="550"/>
 
-<img src="https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/media/GLnexus-allele-unification.png" width="500"/>
+Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast as they deal only with sample-independent allele lists. Step 4 is embarassingly parallel over samples and/or sites. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over disjoint genomic regions.
 
 Observations/ideas:
 * We can cache the unified sites for a set of samples. And most of the time, we can incrementally compute the sites for a superset from the cached sites and the alleles in the additional samples.
