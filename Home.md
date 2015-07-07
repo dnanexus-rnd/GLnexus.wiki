@@ -43,7 +43,7 @@ Observations/ideas:
 
 ### Data storage layer
 
-We'd like our gVCF corpus stored in a way enabling us to efficiently (a) slice out a given genomic range across samples and (b) add new sample gVCFs continuously over time. Here's where we'll initially make some concessions to simplicity and wheel-nonreinvention. We store gVCF data using the VCF/BCF data model as implemented in [htslib](https://github.com/samtools/htslib) - but *not* in a pile of gVCF files. Instead, we [MacGyver htslib](https://github.com/dnanexus-rnd/GLnexus/blob/master/test/htslib_behaviors.cc) to divorce the serialization of the data model (`bcf1_t`) from the block-compressed container format (BGZF with header).
+We'd like to store our gVCF corpus in a way that enables us to efficiently (a) slice out a given genomic range across samples and (b) add new sample gVCFs continuously over time. Here's where we'll initially make some concessions to simplicity and wheel-nonreinvention. We store gVCF data using the VCF/BCF data model as implemented in [htslib](https://github.com/samtools/htslib) - but *not* in a pile of gVCF files. Instead, we [MacGyver htslib](https://github.com/dnanexus-rnd/GLnexus/blob/master/test/htslib_behaviors.cc) to divorce the serialization of the data model (`bcf1_t`) from the block-compressed container format (BGZF with header).
 
 We can then organize the gVCF record storage to facilitate the aforementioned slicing operation. We're initially trying out a write-optimized, ordered key-value store. We quite like [RocksDB](http://rocksdb.org/), which is a local storage library, but "cloud databases" like DynamoDB or Cassandra are also plausible.
 
