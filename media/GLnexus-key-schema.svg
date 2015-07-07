@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="207.35446mm"
+   height="235.87518mm"
+   viewBox="0 0 734.72054 835.77821"
+   id="svg6152"
+   version="1.1"
+   inkscape:version="0.91 r13725"
+   sodipodi:docname="GLnexus-key-schema.svg"
+   inkscape:export-filename="/home/mlin/src/GLnexus.wiki/media/GLnexus-key-schema.png"
+   inkscape:export-xdpi="63.73"
+   inkscape:export-ydpi="63.73">
+  <defs
+     id="defs6154">
+    <marker
+       inkscape:stockid="Arrow2Lend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow2Lend"
+       style="overflow:visible"
+       inkscape:isstock="true">
+      <path
+         id="path4714"
+         style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1"
+         d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z"
+         transform="matrix(-1.1,0,0,-1.1,-1.1,0)"
+         inkscape:connector-curvature="0" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1"
+     inkscape:cx="332.11366"
+     inkscape:cy="537.88569"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1600"
+     inkscape:window-height="851"
+     inkscape:window-x="0"
+     inkscape:window-y="25"
+     inkscape:window-maximized="1"
+     fit-margin-top="4"
+     fit-margin-left="4"
+     fit-margin-right="4"
+     fit-margin-bottom="4" />
+  <metadata
+     id="metadata6157">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(5.5179549,-1.431157)">
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="7"
+       y="216.36221"
+       id="text6160"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6162"
+         x="7"
+         y="216.36221"
+         style="font-size:30px">ordered keys       values</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="31"
+       y="265.36221"
+       id="text6164"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6166"
+         x="31"
+         y="265.36221"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier">(β1,Alice)</tspan><tspan
+         sodipodi:role="line"
+         x="31"
+         y="306.16553"
+         id="tspan6168"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier" /><tspan
+         sodipodi:role="line"
+         x="31"
+         y="346.96881"
+         id="tspan6178"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier" /><tspan
+         sodipodi:role="line"
+         x="31"
+         y="387.77213"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6697">(β1,Bob)</tspan><tspan
+         sodipodi:role="line"
+         x="31"
+         y="428.57544"
+         id="tspan6172"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier" /><tspan
+         sodipodi:role="line"
+         x="31"
+         y="469.60669"
+         id="tspan6174"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier">     ⋮</tspan><tspan
+         sodipodi:role="line"
+         x="31"
+         y="507.10669"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6701" /><tspan
+         sodipodi:role="line"
+         x="31"
+         y="544.37872"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6409">(β3,Bob)</tspan><tspan
+         sodipodi:role="line"
+         x="31"
+         y="585.18201"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6699" /><tspan
+         sodipodi:role="line"
+         x="31"
+         y="626.21326"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6709">     ⋮</tspan><tspan
+         sodipodi:role="line"
+         x="31"
+         y="663.71326"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6707" /><tspan
+         sodipodi:role="line"
+         x="31"
+         y="701.11578"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6252">(ℋ,Alice)</tspan><tspan
+         sodipodi:role="line"
+         x="31"
+         y="742.0495"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan7383" /><tspan
+         sodipodi:role="line"
+         x="31"
+         y="783.08075"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan7385">     ⋮</tspan><tspan
+         sodipodi:role="line"
+         x="31"
+         y="820.58075"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:30px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6254" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="6.1171875"
+       y="38.397354"
+       id="text6160-9"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6162-6"
+         x="6.1171875"
+         y="38.397354"
+         style="font-size:30px">buckets</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="37.279297"
+       y="71.274315"
+       id="text6160-9-1"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6162-6-3"
+         x="37.279297"
+         y="71.274315"
+         style="font-size:25px">β1. 22:       0-1,000</tspan><tspan
+         sodipodi:role="line"
+         x="37.279297"
+         y="102.52431"
+         id="tspan6218"
+         style="font-size:25px">β2. 22:1,000-2,000</tspan><tspan
+         sodipodi:role="line"
+         x="37.279297"
+         y="133.77432"
+         id="tspan6220"
+         style="font-size:25px">β3. 22:2,000-3,000</tspan><tspan
+         sodipodi:role="line"
+         x="37.279297"
+         y="165.02432"
+         id="tspan6226"
+         style="font-size:25px">                   ⋮</tspan><tspan
+         sodipodi:role="line"
+         x="37.279297"
+         y="196.27432"
+         id="tspan6216"
+         style="font-size:25px" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="279.67679"
+       y="236.86969"
+       id="text3336"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan3338"
+         x="279.67679"
+         y="236.86969"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier" /><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="258.74469"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4607">22  100 T  C               1/1 : -6,-3, 0</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="280.61969"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4581">22  101 C  &lt;NR&gt;  END=110   0/0 :  0,-4,-8</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="302.49469"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4584">22  110 A  G               0/1 : -4, 0,-2</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="326.4296"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan6665">          ⋮</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="348.3046"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4605" /><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="370.1796"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan3364" /><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="392.0546"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan3360" /><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="413.9296"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan3424" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="279.67679"
+       y="377.9772"
+       id="text3336-5"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="377.9772"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4587">22   50 T  &lt;NR&gt;  END=110   0/0 :  0,-4,-8</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="399.8522"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4631">22  110 AG GT              1/1 : -7,-4, 0</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="423.78711"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan6671">          ⋮</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="445.66211"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:20px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan3360-3" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="279.67679"
+       y="514.84595"
+       id="text3336-5-1"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="514.84595"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan3414" /><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="536.72095"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4610">22 2000 G  T               1/1 : -6,-3, 0</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="558.59595"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4595">22 2001 A  &lt;NR&gt;  END=3000  0/0 :  0,-1,-6</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="582.53082"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan6691">          ⋮</tspan><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="604.40582"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier;fill:#000000"
+         id="tspan4616" /><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="626.28082"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan3418" /><tspan
+         sodipodi:role="line"
+         x="279.67679"
+         y="648.15582"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:20px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan3360-3-0" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="276.67676"
+       y="698.84595"
+       id="text3336-5-1-7"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         x="276.67676"
+         y="698.84595"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan3360-3-0-3">##fileformat=VCFv4.3</tspan><tspan
+         sodipodi:role="line"
+         x="276.67676"
+         y="722.72394"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6633">##INFO=&lt;ID=END,Number=1,Type=Integer,⋯</tspan><tspan
+         sodipodi:role="line"
+         x="276.67676"
+         y="746.60199"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6635">##FORMAT=&lt;ID=GT,Number=1,Type=String,⋯</tspan><tspan
+         sodipodi:role="line"
+         x="276.67676"
+         y="770.47998"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6639">##FORMAT=&lt;ID=GL,Number=G,Type=Float,⋯</tspan><tspan
+         sodipodi:role="line"
+         x="276.67676"
+         y="794.41486"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan7379">                 ⋮</tspan><tspan
+         sodipodi:role="line"
+         x="276.67676"
+         y="814.22998"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan7381">#CHROM   POS   REF   ALT   INFO   Alice</tspan><tspan
+         sodipodi:role="line"
+         x="276.67676"
+         y="836.10498"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6693" /><tspan
+         sodipodi:role="line"
+         x="276.67676"
+         y="857.97998"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.5px;font-family:Courier;-inkscape-font-specification:Courier"
+         id="tspan6641" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="569"
+       y="294.36221"
+       id="text6679"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6681"
+         x="569"
+         y="294.36221"></tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="583"
+       y="405.36221"
+       id="text6683"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6685"
+         x="583"
+         y="405.36221"></tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="588"
+       y="368.36221"
+       id="text6687"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6689"
+         x="588"
+         y="368.36221"> </tspan></text>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow2Lend)"
+       d="m 19,230.3622 0,551.78536"
+       id="path6713"
+       inkscape:connector-curvature="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="219.37158"
+       y="265.36221"
+       id="text7341"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan7343"
+         x="219.37158"
+         y="265.36221"
+         style="font-size:30px">⟹</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="219.37158"
+       y="385.76651"
+       id="text7341-3"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan7343-9"
+         x="219.37158"
+         y="385.76651"
+         style="font-size:30px">⟹</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="219.37158"
+       y="543.76648"
+       id="text7341-2"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan7343-0"
+         x="219.37158"
+         y="543.76648"
+         style="font-size:30px">⟹</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="219.37158"
+       y="703.76648"
+       id="text7341-8"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan7343-1"
+         x="219.37158"
+         y="703.76648"
+         style="font-size:30px">⟹</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect7658"
+       width="440.99545"
+       height="92.995461"
+       x="273.40237"
+       y="241.68298" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect7658-4"
+       width="441.12695"
+       height="70.126945"
+       x="273.40237"
+       y="361.11725" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect7658-4-9"
+       width="441.12695"
+       height="70.126945"
+       x="273.40237"
+       y="518.61719" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect7658-4-2"
+       width="440.71109"
+       height="140.71109"
+       x="273.40237"
+       y="681.82507" />
+  </g>
+</svg>
