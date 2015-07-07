@@ -44,7 +44,7 @@ Observations/ideas:
 
 We'd like to store our gVCF corpus in a way that enables us to efficiently (a) slice out a given genomic range across samples and (b) add new sample gVCFs continuously over time. Here's where we'll initially make some concessions to simplicity and wheel-nonreinvention. We store gVCF data using the VCF/BCF data model as implemented in [htslib](https://github.com/samtools/htslib) - but *not* in a pile of gVCF files. Instead, we [MacGyver htslib](https://github.com/dnanexus-rnd/GLnexus/blob/master/test/htslib_behaviors.cc) to divorce the serialization of the data model (`bcf1_t`) from the block-compressed container format (BGZF with header).
 
-We can then organize the gVCF record storage to facilitate the aforementioned slicing operation. We're initially trying out a write-optimized, ordered key-value store. We quite like [RocksDB](http://rocksdb.org/), which is a local storage library, but "cloud databases" like DynamoDB or Cassandra are also plausible.
+We can then serialize the gVCF records into a different storage medium better facilitating the aforementioned slicing operation. We're initially trying out a write-optimized, ordered key-value store. We quite like [RocksDB](http://rocksdb.org/), which is a local storage library, but "cloud databases" like DynamoDB or Cassandra are also plausible.
 
 Each input sample gVCF file is split up into pieces based on predetermined genomic range buckets. Each piece, containing one or more individual gVCF records, is keyed by the tuple of (bucket,sample) and inserted into the ordered key-value database. Records spanning multiple genomic range buckets are duplicated in each bucket. All the gVCF headers are squirreled away in some other part of the key space.
 
