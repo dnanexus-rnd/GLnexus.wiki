@@ -38,7 +38,6 @@ Observations/ideas:
 * We may derive unified sites from a different set of samples than we actually genotype. (reference panel)
 * The request may designate a set of 'focal' samples whose original alleles we're reluctant to prune during unification, even if they're very rare.
 * The request may include a pedigree for a subset of samples to structure the genotype prior. For example, the priors for a focal trio can be structured to simultaneously incorporate population frequency and to penalize Mendelian inconsistencies.
-, e.g. a focal trio, to structure the genotype prior (penalizing Mendelian inconsistencies)
 * Speculative future: [Phase and impute](http://biorxiv.org/content/early/2014/11/26/011882), infer consequences, generally solve all other problems in genetics
 
 ### Data storage layer
