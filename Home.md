@@ -36,9 +36,9 @@ EXAMPLES SHOULD GO HERE
 Observations/ideas:
 * We can cache the unified sites for a set of samples. And most of the time, we can incrementally compute the sites for a superset from the cached sites and the alleles in the additional samples.
 * We may derive unified sites from a different set of samples than we actually genotype. (reference panel)
-* User could designate a set of 'focal' samples whose original alleles we're reluctant to prune during unification, even if they're very rare.
-* User could include some pedigree information to structure the genotype prior (slightly limiting parallelization)
-* [Phase and impute](http://biorxiv.org/content/early/2014/11/26/011882), infer consequences, also solve all other problems in genetics
+* The request may designate a set of 'focal' samples whose original alleles we're reluctant to prune during unification, even if they're very rare.
+* The request may include a pedigree for a subset of samples, e.g. a focal trio, to structure the genotype prior (penalizing Mendelian inconsistencies)
+* Speculative future: [Phase and impute](http://biorxiv.org/content/early/2014/11/26/011882), infer consequences, generally solve all other problems in genetics
 
 ### Data storage layer
 
