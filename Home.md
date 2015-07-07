@@ -47,7 +47,7 @@ We'd like to store our gVCF corpus in a way that enables us to efficiently (a) s
 
 We can then organize the gVCF record storage to facilitate the aforementioned slicing operation. We're initially trying out a write-optimized, ordered key-value store. We quite like [RocksDB](http://rocksdb.org/), which is a local storage library, but "cloud databases" like DynamoDB or Cassandra are also plausible.
 
-Each input sample gVCF file is split up into pieces based on predetermined genomic range buckets. Each piece, containing one or more individual gVCF records, is keyed by the concatenation of bucket and sample and inserted into the ordered key-value database. Records spanning multiple genomic range buckets are duplicated in each bucket. All the gVCF headers are squirreled away in some other part of the key space.
+Each input sample gVCF file is split up into pieces based on predetermined genomic range buckets. Each piece, containing one or more individual gVCF records, is keyed by the tuple of (bucket,sample) and inserted into the ordered key-value database. Records spanning multiple genomic range buckets are duplicated in each bucket. All the gVCF headers are squirreled away in some other part of the key space.
 
 FIGURE GOES HERE
 
