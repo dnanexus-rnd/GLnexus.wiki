@@ -40,7 +40,7 @@ Observations/ideas:
 * We may derive unified sites from a different set of samples than we actually genotype. (reference panel)
 * The request may designate a set of 'focal' samples whose original alleles we're reluctant to prune during unification, even if they're very rare.
 * The request may include a pedigree for a subset of samples to structure the genotype prior. For example, the priors for a focal trio can be structured to simultaneously incorporate population allele frequencies and to penalize Mendelian inconsistencies.
-* Further elaboration of the allele unification algorithm seems likely, in the fullness of time, to converge to a local graph model - but we'll start with the simpler linear approach outlined above!
+* Further elaboration of the allele unification algorithm seems likely to converge to a local graph model, in the fullness of time - but we'll start with the simpler linear approach outlined above!
 * Speculative future directions: [phase and impute](http://biorxiv.org/content/early/2014/11/26/011882), infer consequences, generally solve all other problems in genetics
 
 ### Data storage layer
