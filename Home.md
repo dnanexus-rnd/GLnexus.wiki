@@ -55,7 +55,9 @@ FIGURE GOES HERE
 
 To slice a genomic range across samples, we look up the overlapping buckets and iterate over the respective contiguous ranges of the key space, parsing the gVCF header and records into memory. Efficient ingestion of new gVCFs into the ordered key space is the up to the database, which had better use [LSM](https://en.wikipedia.org/wiki/Log-structured_merge-tree) or similar.
 
-The gVCF ingestion process should include indel left-alignment and other [simple normalizations](http://genome.sph.umich.edu/wiki/Variant_Normalization).
+Ideas/observations:
+* The gVCF ingestion process should include indel left-alignment and other [simple normalizations](http://genome.sph.umich.edu/wiki/Variant_Normalization).
+* We could furthermore make selection of samples by ethnicity (or some other attribute) more efficient by formulating keys like (bucket,ethnicity,sample). Conversely, consolidation of multiple samples into individual values could be advantageous under some circumstances.
 
 ### API/RPC and scale-out architecture
 
