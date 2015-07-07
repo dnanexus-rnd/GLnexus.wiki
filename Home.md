@@ -51,7 +51,7 @@ Each input sample gVCF file is split up into pieces based on predetermined genom
 
 FIGURE GOES HERE
 
-To slice a genomic range across samples, we look up the overlapping buckets and iterate over the respective contiguous ranges of the key space, parsing the gVCF header and records into memory. Efficient ingestion of new gVCF pieces into the ordered key space is the up to the database, which had better use [LSM](https://en.wikipedia.org/wiki/Log-structured_merge-tree) or similar.
+To slice a genomic range across samples, we look up the overlapping buckets and iterate over the respective contiguous ranges of the key space, parsing the gVCF header and records into memory. Efficient ingestion of new gVCFs into the ordered key space is the up to the database, which had better use [LSM](https://en.wikipedia.org/wiki/Log-structured_merge-tree) or similar.
 
 The gVCF ingestion process should include indel left-alignment and other [simple normalizations](http://genome.sph.umich.edu/wiki/Variant_Normalization).
 
