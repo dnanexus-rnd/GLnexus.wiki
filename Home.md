@@ -29,9 +29,7 @@ To generate multi-sample VCF/BCF data for a specified region of the reference ge
 
 Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast as they deal only with sample-independent allele lists. Step 4 is embarassingly parallel over samples and/or sites. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over disjoint genomic regions.
 
-FIGURE SHOULD GO HERE
-
-EXAMPLES SHOULD GO HERE
+[[media/GLnexus-allele-unification.png]]
 
 Observations/ideas:
 * We can cache the unified sites for a set of samples. And most of the time, we can incrementally compute the sites for a superset from the cached sites and the alleles in the additional samples.
@@ -40,6 +38,10 @@ Observations/ideas:
 * The request may include a pedigree for a subset of samples to structure the genotype prior. For example, the priors for a focal trio can be structured to simultaneously incorporate population allele frequencies and to penalize Mendelian inconsistencies.
 * Further elaboration of the allele unification algorithm seems likely, in the fullness of time, to converge to a local graph model - but we'll start with the simpler linear approach outlined above!
 * Speculative future directions: [phase and impute](http://biorxiv.org/content/early/2014/11/26/011882), infer consequences, generally solve all other problems in genetics
+
+JOINT LIKELIHOOD FORMULA GOES HERE
+
+FURTHER EXAMPLES GO HERE
 
 ### Data storage layer
 
