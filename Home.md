@@ -57,8 +57,8 @@ To slice a genomic range across samples, we look up the overlapping buckets and 
 
 Observations/ideas:
 * The gVCF ingestion process should include indel left-alignment and other [simple normalizations](http://genome.sph.umich.edu/wiki/Variant_Normalization).
+* Consolidation of multiple samples into individual values (CombineGVCFs) could be advantageous under some circumstances.
 * We could furthermore make selection of samples by ethnicity (or some other attribute) more efficient by formulating keys like (bucket,ethnicity,sample).
-* Conversely, consolidation of multiple samples into individual values could be advantageous under some circumstances.
 
 ### API/RPC and scale-out architecture
 
