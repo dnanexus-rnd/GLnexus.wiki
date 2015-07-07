@@ -29,7 +29,7 @@ To generate multi-sample VCF/BCF data for a specified region of the reference ge
 
 Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast as they deal only with sample-independent allele lists. Step 4 is embarassingly parallel over samples and/or sites. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over disjoint genomic regions.
 
-<img src="media/GLnexus-allele-unification.png" width="600"/>
+<img src="https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/media/GLnexus-allele-unification.png" width="600"/>
 
 Observations/ideas:
 * We can cache the unified sites for a set of samples. And most of the time, we can incrementally compute the sites for a superset from the cached sites and the alleles in the additional samples.
