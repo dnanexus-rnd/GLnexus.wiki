@@ -67,3 +67,9 @@ To scale out across compute nodes, genotyping operations can be decomposed and p
 We haven't yet decided on the framework for orchestrating the distributed genotyping operations. Given the modest data movement needs, a lot of different frameworks could work here. Our first thought is to have a coordinator node that makes REST/Thrift/gRPC remote procedure calls to other nodes to discover alleles and then request genotyping of unified sites; the delineation and unification just happens on the coordinator node. We'll bake as much core functionality as possible into this C++ library (libglnexus), so the orchestration mechanism could even be modularized.
 
 The web-friendly RPC protocol we have postulated immediately suggests a possible non-copying mechanism for federated variant discovery and genotyping across projects/institutions/clouds.
+
+### Discussion questions
+
+* Is someone else already building something like GLnexus with which we'd be able to serve our customers/partners?
+* Would GLnexus have a solid window of valuable service before being overtaken by new conceptual paradigms? (e.g. graph genome, population-scale long reads or other read-based phasing/SV)
+* Is our factorization of the genotyping algorithm missing any key dimensions of the problem?
