@@ -72,4 +72,4 @@ The web-friendly RPC protocol we have postulated immediately suggests a possible
 
 * Is someone else already building something like GLnexus with which we'd be able to serve our customers/partners?
 * Would GLnexus have a solid window of valuable service before being overtaken by new conceptual paradigms? (e.g. graph genome, population-scale long reads or other read-based phasing/SV)
-* Is our factorization of the genotyping algorithm missing inter-site interactions in the likelihood model, or any other key dimensions of the problem?
+* Is our factorization of the genotyping algorithm missing cross-site dependencies in the likelihood model, or any other key dimensions of the problem?
