@@ -71,5 +71,5 @@ The web-friendly RPC protocol we have postulated immediately suggests a possible
 ### Discussion questions
 
 * Is someone else already building something like this, which we'd be able to use to serve our customers/partners?
-* Will adopting on the [g]VCF data model grant us a solid window of valuable service, before fundamentally different paradigms (e.g. reference graph, [long] read-based phasing/SV) are production-ready for population-scale projects?
+* Will adopting the [g]VCF data model grant us a solid window of valuable service, before fundamentally different paradigms (e.g. reference graph, [long] read-based phasing/SV) are production-ready for population-scale projects?
 * Is our factorization of the genotyping algorithm missing cross-site dependencies in the likelihood model, or any other key dimensions of the problem?
