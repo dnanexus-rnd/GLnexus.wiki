@@ -70,7 +70,10 @@ The web-friendly RPC protocol we have postulated immediately suggests a possible
 
 ### Discussion questions
 
-* Is joint genotyping truly necessary in the era of cheap high-coverage WES/WGS? (note the concept encompasses at least three separable pillars: allele unification, population prior estimation, and systemic error modeling)
-* Is someone else already building something like this, which we'd be able to use to serve our customers/partners?
-* Will adopting the [g]VCF data model grant us a solid window of valuable service, before fundamentally different paradigms (e.g. reference graph, [long] read-based phasing/SV) are production-ready for population-scale projects?
+* Is joint genotyping truly necessary in the era of cheap high-coverage WES/WGS? Note, the concept encompasses at least three separable pillars:
+  * Allele unification, or "squaring the matrix"
+  * Updating estimates of population allele frequencies (priors)
+  * Modeling and compensating for systematic errors
+* Is someone else already building something like this, with which we'd be able to serve our customers/partners?
+* Will adopting the [g]VCF data model grant us a solid window of valuable service, before fundamentally different paradigms (e.g. reference graph, [long] read-based phasing/SV) are ready for population-scale projects?
 * Is our factorization of the genotyping algorithm missing cross-site dependencies in the likelihood model, or any other key dimensions of the problem?
