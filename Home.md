@@ -71,7 +71,7 @@ The web-friendly RPC protocol we have postulated immediately suggests a possible
 ### Discussion questions
 
 * Is joint genotyping truly necessary in the era of cheap high-coverage WES/WGS? Note, the concept encompasses at least three separable pillars:
-  * Allele unification, or "squaring the matrix"
+  * Allele unification and "squaring the matrix"
   * Updating estimates of population allele frequencies (priors)
   * Modeling and compensating for systematic errors
 * Is someone else already building something like this, with which we'd be able to serve our customers/partners?
