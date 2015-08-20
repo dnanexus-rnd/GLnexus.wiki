@@ -40,7 +40,7 @@ Unlike VCF, BCF does use zero-based positions! If you use htslib functions to re
 
 However, htslib does *not* subtract one from the END field if it's present. The integer you'll find in the `bcf1_t`, `bcf_get_info(bcf_header, bcf_record, "END")->v1.i`, is equal to the END position written in the VCF.
 
-As a result, to construct a `GLnexus::range` from a `bcf1_t`, copy `bcf_record->rid`, set `beg` to `bcf_record->pos`, and:
+As a result, to construct a `GLnexus::range` from a `bcf1_t`, we copy `bcf_record->rid`, set `beg` to `bcf_record->pos`, and:
 
 * if the END INFO field is present, set `end` to its contents.
 * otherwise set `end` to `beg+strlen(bcf_record->d.allele[0])`
