@@ -30,7 +30,7 @@ In the second record, the absence of the END field means we should consider the 
 
 The third is another gVCF reference record which is only one base long, `GLnexus::range(20,10009465,10009466)`.
 
-The inclusivity of the [g]VCF END field is implied only indirectly by the following statement in the [VCF 4.2 specification](https://samtools.github.io/hts-specs/VCFv4.2.pdf): "For precise variants, END is POS + length of REF allele - 1". Hopefully this will be more explicit in the upcoming [4.3 spec](https://github.com/samtools/hts-specs/blob/VCFv4.3/VCFv4.3.tex).
+Aside: the [VCF 4.2 specification](https://samtools.github.io/hts-specs/VCFv4.2.pdf) implies the inclusivity of the [g]VCF END field only indirectly, with the following statement: "For precise variants, END is POS + length of REF allele - 1". Hopefully this will be more explicit in the upcoming [4.3 spec](https://github.com/samtools/hts-specs/blob/VCFv4.3/VCFv4.3.tex).
 
 ### BCF and `bcf1_t`
 
