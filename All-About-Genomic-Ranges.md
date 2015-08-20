@@ -4,7 +4,7 @@ GLnexus represents genomic ranges using the `range` structure in [types.h](https
 * `beg` is the beginning position of the range
 * `end` is the end position.
 
-The positions are **zero-based, half-open**; that is, `beg` is inclusive but `end` is exclusive. Here's an illustrative figure (which uses `lo` and `hi` instead of `beg` and `end`):
+The positions are **zero-based** and the interval is **half-open**, that is, `beg` is inclusive but `end` is exclusive. Here's an illustrative figure (which uses `lo` and `hi` instead of `beg` and `end`):
 
 ![](https://wiki.dnanexus.com/Images/gtable-gri.png)
 
@@ -14,7 +14,7 @@ This convention has been thoroughly litigated throughout the history of bioinfor
 
 ### [g]VCF
 
-In full and complete spite of that, the text [g]VCF format uses **one-based, closed** intervals, where both the beginning and end positions are inclusive. Let us consider this excerpt of a gVCF file:
+In spite of that, bioinformatics file formats and user interfaces frequently use one-based coordinates, because these are supposedly more "biologist-friendly." The text [g]VCF format in particular uses **one-based, closed** intervals, where both the beginning and end positions are inclusive. Let us consider this excerpt of a gVCF file:
 
 ```
 21	10009462	.	T	<NON_REF>	.	.	END=10009463	GT:DP:GQ:MIN_DP:PL	0/0:14:36:13:0,36,540
@@ -34,11 +34,9 @@ Aside: the [VCF 4.2 specification](https://samtools.github.io/hts-specs/VCFv4.2.
 
 ### BCF and `bcf1_t`
 
-Surely you didn't think that was all?
+Now unlike the text VCF format, the binary BCF equivalent does use zero-based positions! If you use htslib functions to read a VCF record into a `bcf1_t`, you'll find the beginning position integer `bcf_record->pos` to be one less than the position written in the text VCF file. Conversely, if you write a `bcf1_t` out to text VCF, the text position will be one greater than the in-memory integer.
 
-Unlike VCF, BCF does use zero-based positions! If you use htslib functions to read a VCF record into a `bcf1_t`, you'll find the beginning position integer `bcf_record->pos` to be one less than the position written in the text VCF file.
-
-However, htslib does *not* subtract one from the END field if it's present. The integer you'll find in the `bcf1_t`, `bcf_get_info(bcf_header, bcf_record, "END")->v1.i`, is equal to the END position written in the VCF.
+However, htslib does *not* manipulate the END field if it's present. The integer you'll find in the `bcf1_t`, `bcf_get_info(bcf_header, bcf_record, "END")->v1.i`, is equal to the END position written in the VCF. This actually turns out to be "convenient" in an embarrassing way, because we can pretend the one-based, inclusive text position is the zero-based, exclusive position we want.
 
 As a result, to construct a `GLnexus::range` from a `bcf1_t`, we copy `bcf_record->rid`, set `beg` to `bcf_record->pos`, and:
 
