@@ -14,7 +14,7 @@ This convention has been thoroughly litigated throughout the history of bioinfor
 
 ### [g]VCF
 
-In spite of that, bioinformatics file formats and user interfaces frequently use one-based coordinates, because these are supposedly more "biologist-friendly." The text [g]VCF format in particular uses **one-based, closed** intervals, where both the beginning and end positions are inclusive. Let us consider this excerpt of a gVCF file:
+In spite of that, bioinformatics file formats and user interfaces frequently use one-based positions, because these are supposedly more "biologist-friendly." The text [g]VCF format in particular uses **one-based, closed** intervals, where both the beginning and end positions are inclusive. Let us consider this excerpt of a gVCF file:
 
 ```
 21	10009462	.	T	<NON_REF>	.	.	END=10009463	GT:DP:GQ:MIN_DP:PL	0/0:14:36:13:0,36,540
