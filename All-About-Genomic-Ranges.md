@@ -10,7 +10,7 @@ The positions are **zero-based** and the interval is **half-open**, that is, `be
 
 The size of a range is `end-beg` with no adding or subtracting 1. Note also that the ranges `[x,y)` and `[y,z)` abut but do *not* overlap.
 
-This convention has been thoroughly litigated throughout the history of bioinformatics; here's some background reading for those especially interested: [1](http://www.cs.utexas.edu/users/EWD/transcriptions/EWD08xx/EWD831.html) [2](http://transvar.org/6111/interbase.pdf) [3](https://docs.google.com/spreadsheets/d/1gWXkV9I0nDH_CynSrJia1dGrzs0oDZwO9xkjMRoURlw/edit#gid=0) [4](https://github.com/ga4gh/schemas/issues/121) [5](https://github.com/ga4gh/schemas/issues/168) [6](http://genome.ucsc.edu/FAQ/FAQtracks.html#tracks1).
+This convention has been thoroughly litigated throughout the history of bioinformatics; here's some background reading for those especially interested: [1](http://www.cs.utexas.edu/users/EWD/transcriptions/EWD08xx/EWD831.html) [2](http://transvar.org/6111/interbase.pdf) [3](https://docs.google.com/spreadsheets/d/1gWXkV9I0nDH_CynSrJia1dGrzs0oDZwO9xkjMRoURlw/edit#gid=0) [4](https://github.com/ga4gh/schemas/pull/49#issuecomment-44520397) [5](https://github.com/ga4gh/schemas/issues/121) [6](https://github.com/ga4gh/schemas/issues/168) [7](http://genome.ucsc.edu/FAQ/FAQtracks.html#tracks1).
 
 ### [g]VCF
 
