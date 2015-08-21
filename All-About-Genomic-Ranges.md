@@ -43,4 +43,4 @@ As a result, to construct a `GLnexus::range` from a `bcf1_t`, we copy `bcf_recor
 * if the END INFO field is present, set `end` to its contents.
 * otherwise set `end` to `beg+strlen(bcf_record->d.allele[0])` or equivalently `beg+bcf_record->rlen`
 
-You can find some tests of all this in [`test/htslib_behaviors.cc`](https://github.com/dnanexus-rnd/GLnexus/blob/master/test/htslib_behaviors.cc). Good luck!
+This logic is implemented in the `range_of_bcf` function in [include/types.h](https://github.com/dnanexus-rnd/GLnexus/blob/master/include/types.h) and [src/types.cc](https://github.com/dnanexus-rnd/GLnexus/blob/master/src/types.cc), tested in [test/types.cc](https://github.com/dnanexus-rnd/GLnexus/blob/master/test/types.cc).
