@@ -9,7 +9,7 @@ GLnexus is a new component in data processing pipelines for high-throughput geno
 1. empirically updating Bayesian priors informing joint genotyping
 1. generating a population-wide joint genotype matrix in a form convenient for statistical analysis
 
-Operationally, GLnexus is a datastore intended for use in a large-scale project engaged in sequencing many samples over months or years. You deposit [gVCF](https://www.broadinstitute.org/gatk/guide/article?id=4017) data for individual samples continuously as they're sequenced, and from time to time extract multi-sample VCF data derived from the samples deposited up to that point. The name GLnexus derives from *genotype likelihoods* being the key intermediate data conveyed in each gVCF. For current users of the GATK, GLnexus can be viewed roughly as a scalable replacement for [CombineGVCFs](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_CombineGVCFs.php) and [GenotypeGVCFs](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_GenotypeGVCFs.php), although it's intended to have numerous additional functions.
+Operationally, GLnexus is a datastore intended for use in a large-scale project engaged in sequencing many samples over months or years. You deposit [gVCF](https://www.broadinstitute.org/gatk/guide/article?id=4017) data for individual samples continuously as they're sequenced, and from time to time extract multi-sample VCF data derived from the samples deposited up to that point. The name GLnexus derives from *genotype likelihoods* being the key intermediate data conveyed in each gVCF. For current users of the GATK, GLnexus can be viewed roughly as a scalable replacement for [CombineGVCFs](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_CombineGVCFs.php) and [GenotypeGVCFs](https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_GenotypeGVCFs.php), although its design includes numerous additional functions. (We gladly cite allusions to a "[database of likelihoods](http://gatkforums.broadinstitute.org/discussion/3893/calling-variants-on-cohorts-of-samples-using-the-haplotypecaller-in-gvcf-mode)" in GATK docs, which is presumably a similar concept.)
 
 [[media/GLnexus-system.png]]
 
@@ -31,7 +31,7 @@ To generate multi-sample VCF/BCF data for a specified region of the reference ge
 
 Step 1 is a map-reduce over samples (gVCFs). Steps 2 & 3 are serial but fast as they deal only with sample-independent allele lists. Step 4 is embarassingly parallel over samples and/or sites. The parallelism of step 5 depends on what the 'other environment' is. The whole process is embarassingly parallel over disjoint genomic regions.
 
-JOINT LIKELIHOOD FORMULA GOES HERE
+JOINT LIKELIHOOD FORMULAE GOES HERE
 
 FURTHER EXAMPLES GO HERE
 
