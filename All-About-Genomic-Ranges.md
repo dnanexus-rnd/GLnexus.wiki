@@ -43,4 +43,4 @@ As a result, to construct a `GLnexus::range` from a `bcf1_t`, we'd copy `bcf_rec
 * if the END INFO field is present, set `end` to its contents.
 * otherwise set `end` to `beg+strlen(bcf_record->d.allele[0])`
 
-Fortunately htslib implements this logic already, in [setting `bcf_record->rlen`](https://github.com/samtools/htslib/blob/8872c10996c6789c25b96dab9ef037da1d1da685/vcf.c#L1926).
+Fortunately htslib implements similar logic already, in [`bcf_record->rlen`](https://github.com/samtools/htslib/blob/8872c10996c6789c25b96dab9ef037da1d1da685/vcf.c#L1926).
