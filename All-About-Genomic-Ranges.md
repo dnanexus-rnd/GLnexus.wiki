@@ -38,9 +38,9 @@ Now unlike the text VCF format, the binary BCF equivalent does use zero-based po
 
 However, htslib does *not* manipulate the END field if it's present. The integer you'll find in the `bcf1_t`, `bcf_get_info(bcf_header, bcf_record, "END")->v1.i`, is equal to the END position written in the VCF. This actually turns out to be "convenient" in an embarrassing way, because we can pretend the one-based, inclusive text position is the zero-based, exclusive position we want.
 
-As a result, to construct a `GLnexus::range` from a `bcf1_t`, we copy `bcf_record->rid`, set `beg` to `bcf_record->pos`, and:
+As a result, to construct a `GLnexus::range` from a `bcf1_t`, we'd copy `bcf_record->rid`, set `beg` to `bcf_record->pos`, and:
 
 * if the END INFO field is present, set `end` to its contents.
-* otherwise set `end` to `beg+strlen(bcf_record->d.allele[0])` or equivalently `beg+bcf_record->rlen`
+* otherwise set `end` to `beg+strlen(bcf_record->d.allele[0])`
 
-This logic is implemented in the `range_of_bcf` function in [include/types.h](https://github.com/dnanexus-rnd/GLnexus/blob/master/include/types.h) and [src/types.cc](https://github.com/dnanexus-rnd/GLnexus/blob/master/src/types.cc), tested in [test/types.cc](https://github.com/dnanexus-rnd/GLnexus/blob/master/test/types.cc).
+Fortunately htslib implements this logic already, in [setting `bcf_record->rlen`](https://github.com/samtools/htslib/blob/8872c10996c6789c25b96dab9ef037da1d1da685/vcf.c#L1926).
