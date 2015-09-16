@@ -20,19 +20,19 @@ The import procedure can be divided into several parts:
   we don't use batched updates.
 * Perform sanity checks on the gVCF file, as it is loaded. Perform a roll back, in
   case of error (future work). 
-* A design goal is to allow streaming upload, which requires a single pass on the data.
+* A design goal is to allow streaming upload, which requires a single pass on the data
 
 ### Update metadata
 * Exclusively lock AMD and CMD
-* Update the metadata in memory, and in the DB.
-* Use a write-batch in the DB to ensure atomicity.
+* Update the metadata in memory, and in the DB
+* Use a write-batch in the DB to ensure atomicity
 * Release locks
 
 ### Rollback and recovery issues
 There are two scenarios that could cause a gVCF import to fail: (1) power failure (2) user abort. Both of these could leave wreckage in the DB, in the form of key-value pairs belonging to partly loaded samples. Currently, we are not dealing with this case, although, we plan to do so in the future. 
 
 A potential algorithm for the power failure case is to rollback all the AMD operations. This requires the the AMD to be persistent:
-* Exclusively lock AMD.
-* Remove from DB all keys that belong to datasets and samples appearing in the AMD.
-* Remove the new datasets and samples from the AMD.
+* Exclusively lock AMD
+* Remove from DB all keys that belong to datasets and samples appearing in the AMD
+* Remove the new datasets and samples from the AMD
 * Release locks
