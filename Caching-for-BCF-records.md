@@ -13,9 +13,13 @@ The main operation supported by the cache is `get`, which returns a shared point
 
 2. Otherwise, take a lock on the bucket, and read it from the DB using the calling thread. Evict the LRU element from the cache (if short on space), insert into the LRU list, and return a shared pointer to the caller.
 
-### Notes
+### Assumptions and notes
 1. A major simplifying assumption is that the bucket data never changes.
 
 2. Multiple threads can be used to read different DB buckets concurrently. 
 
-           
+3. We assume a moderate amount of threads (<= 100), and a moderate amount of elements (<= 10000)
+
+### Locks required 
+1. Global mutex protecting the LRU list. This should be a short list, so contention should be low.
+2. Mutex per bucket, used to protect it while reading from disk.
