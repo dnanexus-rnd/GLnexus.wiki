@@ -1,4 +1,4 @@
-When performing range queries, we have multiple threads reading the same DB bucket. Each thread parses the bucket data in memory, and scans through it. The parsing could be done once, if we cached the BCF records. Doing so requires a thread-aware cache. The cache contains elements, where each element is an entire bucket of parsed BCF records. It is designed for read-only data, and a small to moderate number of elements.
+When performing range queries, we have multiple threads reading the same DB bucket. Each thread parses the bucket data in memory, and scans through it. The parsing could be done once, if we cached the BCF records. Doing so requires a thread-aware cache. The cache contains elements, where each element is an entire bucket of parsed BCF records. It is designed for read-only data, and 10^4 -- 10^5 elements in memory at once.
 
                       Bucket key
     LRU list head -> |___| -> |___| -> |___| -> |___| -> ... -> |-
