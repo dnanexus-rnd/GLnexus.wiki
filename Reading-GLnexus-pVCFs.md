@@ -1,4 +1,4 @@
-One of GLnexus' main functions is to generate a population-wide "project" VCF (pVCF) based on the input gVCFs for each individual sample. A key challenge therein is to derive a unified representation of the sites and alleles discovered across the population, navigating the numerous "degrees of freedom" VCF admits in expressing multi-allelic sites ([further reading](http://lh3.github.io/2015/02/23/the-problems-with-the-vcf-model/)). Here we'll explain how GLnexus approaches this, important information for interpreting generated pVCFs.
+One of GLnexus' main functions is to generate a population-wide "project" VCF (pVCF) based on the input gVCFs for each individual sample. To that end, a key challenge is to derive a unified representation of the sites and alleles discovered across the population, navigating the numerous "degrees of freedom" VCF admits in expressing multi-allelic sites ([further reading](http://lh3.github.io/2015/02/23/the-problems-with-the-vcf-model/)). Here we'll explain how GLnexus approaches this, important information for interpreting generated pVCFs.
 
 ### Background
 
@@ -12,9 +12,11 @@ GLnexus first unifies as many alleles as possible into non-overlapping multialle
 
 For the remaining alleles that don't unify nicely, usually because they overlap multiple other sites, we also generate a second tier of "monoallelic" sites to represent each one. These monoallelic sites are marked in the FILTER field for easy recognition, and they have a slightly different format and interpretation. Their GT (genotype) fields indicate the called copy number of the ALT allele only (0, 1, or 2). They don't assert presence/absence of the REF allele or any other, which avoids duplicating information conveyed in the overlapping multiallelic sites. 
 
-WORKED EXAMPLE GOES HERE
+<img src="https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/media/GLnexus-monoallelic-example.png" width="900"/>
 
-In practice, monoallelic sites tend to comprise <1% of the pVCF and most of them arise in homopolymer and tandem repeat sequences, which can be suspect anyway. But they'll typically also include some high-quality variants, especially deletions.
+In this hypothetical example, Alice, Bob, and Carol carry alleles that can be cleanly unified into two non-overlapping, multiallelic sites, some with reference-padded representations. Dave carries a deletion allele that overlaps both of those sites, and thus doesn't cleanly unify with them. Instead, there's a separate monoallelic record indicating its copy number in each sample. Also note Dave's genotype entries for the two simpler sites, which we must be careful not to call 0/0.
+
+Empirically, monoallelic sites tend to comprise <1% of the pVCF and most of them arise in homopolymer and tandem repeat sequences, which can be suspect anyway. But they'll typically also include some high-quality variants, especially deletions. (The "half-calls" like ./0 are not too often seen with other variant calling methods, but they're useful to convey the most precise assertions possible without redundancy.)
 
 Let's briefly mention possible alternatives to the approach we selected. Instead of generating monoallelic sites only from alleles that don't cleanly unify, we could represent all deletions and MNPs in monoallelic sites. This would treat them more uniformly, and avoid complicating the simpler alleles, but it would reduce the completeness of the conveniently partitioned sites and genotypes. Second, we could take this to the extreme and simply represent all alleles, including the reference, in the monoallelic style ([further reading](http://lh3.github.io/2015/02/23/the-unary-representation-of-variants/)). This more revolutionary approach wouldn't be palatable to our downstream users for the time being.
 
@@ -35,4 +37,3 @@ U | Unphased variants | sample carries multiple non-overlapping variants at this
 O | Overlapping variants | sample carries multiple overlapping variants at this position, so the diploid genotype cannot be called safely. There may be more information in overlapping monoallelic site(s).
 1 | monoallelic | this is a monoallelic site; no assertion about presence/absence of any allele here
 
-GLnexus sometimes emits the "half-call", a GT entry such as "./1" with only one allele called and the other non-called. These are not seen often with other variant calling methods, but they're useful to convey the most precise assertions possible without redundancy. The RNC field will indicate the reason why one of the alleles isn't called, and in many cases it will be found in an overlapping monoallelic site.
