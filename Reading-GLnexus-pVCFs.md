@@ -14,7 +14,7 @@ For the remaining alleles that don't unify nicely, usually because they overlap 
 
 <img src="https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/media/GLnexus-monoallelic-example.png" width="900"/>
 
-In this hypothetical example, Alice, Bob, and Carol carry alleles that can be cleanly unified into two non-overlapping, multiallelic sites, some with reference-padded representations. Dave carries a deletion allele that overlaps both of those sites, and thus doesn't cleanly unify with them. Instead, there's a separate monoallelic record indicating its copy number in each sample. Also note Dave's genotype entries for the two simpler sites, which we must be careful not to call 0/0.
+In this hypothetical example, Alice, Bob, and Carol carry alleles that unify into two non-overlapping, multiallelic sites, some with reference-padded representations. Dave carries a deletion allele that overlaps both of those sites, and thus doesn't unify with them cleanly. Instead, there's a separate monoallelic record indicating its copy number in each sample. Also note Dave's genotype entries for the two simpler sites, which we must be careful not to call 0/0.
 
 Empirically, monoallelic sites tend to comprise <1% of the pVCF and most of them arise in homopolymer and tandem repeat sequences, which can be suspect anyway. But they'll typically also include some high-quality variants, especially deletions. (The "half-calls" like ./0 are not too often seen with other variant calling methods, but they're useful to convey the most precise assertions possible without redundancy.)
 
