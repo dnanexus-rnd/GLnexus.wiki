@@ -1,4 +1,4 @@
-One of GLnexus' main functions is to generate a population-wide "project" VCF (pVCF) based on the input gVCFs for each individual sample. To that end, a key challenge is to derive a unified representation of the sites and alleles discovered across the population, navigating the numerous "degrees of freedom" VCF admits in expressing multi-allelic sites ([further reading](http://lh3.github.io/2015/02/23/the-problems-with-the-vcf-model/)). Here we'll explain how GLnexus approaches this, important information for interpreting generated pVCFs.
+One of GLnexus' main functions is to generate a population-wide "project" VCF (pVCF) based on the input gVCFs for each individual sample. To that end, a key challenge is to derive a unified representation of the sites and alleles discovered across the population, navigating the numerous "degrees of freedom" VCF admits in expressing multi-allelic sites ([further reading](http://lh3.github.io/2015/02/23/the-problems-with-the-vcf-model)). Here we'll explain how GLnexus approaches this, important information for interpreting generated pVCFs.
 
 ### Background
 
@@ -18,7 +18,7 @@ In this hypothetical example, Alice, Bob, and Carol carry alleles that unify int
 
 Empirically, monoallelic sites tend to comprise <1% of the pVCF and most of them arise in homopolymer and tandem repeat sequences, which can be suspect anyway. But they'll typically also include some high-quality variants, especially deletions.
 
-Let's briefly mention possible alternatives to the approach we selected. Instead of generating monoallelic sites only from alleles that don't cleanly unify, we could represent all deletions and MNPs in monoallelic sites. This would treat them more uniformly, and avoid complicating the simpler alleles, but it would reduce the completeness of the conveniently partitioned sites and genotypes. Second, we could take this to the extreme and simply represent all alleles, including the reference, in the monoallelic style ([further reading](http://lh3.github.io/2015/02/23/the-unary-representation-of-variants/)). This more revolutionary approach wouldn't be palatable to our downstream users for the time being.
+Let's briefly mention possible alternatives to the approach we selected. Instead of generating monoallelic sites only from alleles that don't cleanly unify, we could represent all deletions and MNPs in monoallelic sites. This would treat them more uniformly, and avoid complicating the simpler alleles, but it would reduce the completeness of the conveniently partitioned sites and genotypes. Second, we could take this to the extreme and simply represent all alleles, including the reference, in the monoallelic style ([further reading](http://lh3.github.io/2015/02/23/the-unary-representation-of-variants)). This more revolutionary approach wouldn't be palatable to our downstream users for the time being.
 
 
 ### Reasons for No Call
