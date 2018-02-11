@@ -5,7 +5,7 @@ GLnexus is a multithreaded C++ program designed to utilize powerful servers flat
 - The working directory should be on a local SSD, as it's used intensively for external data sorting and scanning.
 - The program detects the host's threads and memory and tries to use all of it. We need to make this configurable.
 - We deploy on servers with up to 32 hardware threads (16 cores), and have not yet tuned its scalability much beyond that.
-- If the host has multiple NUMA nodes, use `numactl --interleave=all` to avoid skewed allocation on one node.
+- If the host has multiple NUMA nodes, use `numactl --interleave=all` to avoid skewed allocation on one node. [TMI here](https://blog.jcole.us/2010/09/28/mysql-swap-insanity-and-the-numa-architecture/)
 - Piping the pVCF output stream to a single-threaded compression program might create a throughput bottleneck. We use a [multithreaded bgzip program](https://github.com/dnanexus-rnd/GLnexus/blob/master/cli/dxapplet/resources/usr/local/bin/bgzip) which can be invoked like `bgzip -@ $(nproc)`
 - The internal multithreading scheme is designed for big cohorts, and we haven't tuned it to "scale down" efficiently for small cohorts of <100 samples. In that case the thread scheduling becomes too fine-grained, resulting in poor resource utilization. (Please caveat any micro-benchmarks in light of this disclosed limitation.)
 
