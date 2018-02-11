@@ -1,0 +1,14 @@
+GLnexus is a multithreaded C++ program designed to utilize powerful servers flat-out. Here are tips for achieving the intended performance characteristics. They are all important, so please make sure to check each one if you're doing a big project, and most especially if you're benchmarking.
+
+- Install the [jemalloc](http://jemalloc.net/) memory allocator and inject it into GLnexus at runtime, by setting `LD_PRELOAD` as described [here](https://github.com/jemalloc/jemalloc/wiki/Getting-Started). 
+  - There's a [trick](https://github.com/jemalloc/jemalloc/issues/388) to double-check jemalloc's injection by setting `MALLOC_CONF` to garbage.
+- The working directory should be on a local SSD, as it's used intensively for external data sorting and scanning.
+- The program detects the host's threads and memory and tries to use all of it. We need to make this configurable.
+- We deploy on servers with up to 32 hardware threads (16 cores), and have not yet tuned its scalability much beyond that.
+- If the host has multiple NUMA nodes, use `numactl --interleave=all` to avoid skewed allocation on one node.
+- Piping the pVCF output stream to a single-threaded compression program might create a throughput bottleneck. We use a [multithreaded bgzip program](https://github.com/dnanexus-rnd/GLnexus/blob/master/cli/dxapplet/resources/usr/local/bin/bgzip) which can be invoked like `bgzip -@ $(nproc)`
+- The internal multithreading scheme is designed for big cohorts, and we haven't tuned it to "scale down" efficiently for small cohorts of <100 samples. In that case the thread scheduling becomes too fine-grained, resulting in poor resource utilization. (Please caveat any micro-benchmarks in light of this disclosed limitation.)
+
+The open-source command-line program is quite performant up to medium-size projects (several thousand samples). For very large projects, DNAnexus deploys GLnexus within a cloud-native framework providing much higher parallelization and incremental operations. Scientifically however, the open-source version produces identical results.
+
+
