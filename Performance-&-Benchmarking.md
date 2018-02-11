@@ -9,6 +9,6 @@ GLnexus is a multithreaded C++ program designed to utilize powerful servers flat
 - Piping the pVCF output stream to a single-threaded compression program might create a throughput bottleneck. We use a [multithreaded bgzip program](https://github.com/dnanexus-rnd/GLnexus/blob/master/cli/dxapplet/resources/usr/local/bin/bgzip) which can be invoked like `bgzip -@ $(nproc)`
 - The internal multithreading scheme is designed for big cohorts, and we haven't tuned it to "scale down" efficiently for small cohorts of <100 samples. In that case the thread scheduling becomes too fine-grained, resulting in poor resource utilization. (Please caveat any micro-benchmarks in light of this disclosed limitation.)
 
-The open-source command-line program is quite performant up to medium-size projects (several thousand samples). For very large projects, DNAnexus deploys GLnexus within a cloud-native framework providing much higher parallelization and incremental operations. Scientifically however, the open-source version produces identical results.
+With all of this in place, the open-source command-line program is quite performant up to medium-size projects of several thousand samples. For very large projects, DNAnexus deploys GLnexus within a cloud-native framework providing much higher parallelization and incremental operations. Scientifically however, the open-source version produces identical results.
 
 
