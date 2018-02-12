@@ -39,9 +39,9 @@ To process gVCFs from other variant callers, change the `--config` flag appropri
 
 ### Scaling up
 
-If you have too many gVCFs to enumerate on the command line, you can make a manifest file with one gVCF filename per line. Then pass the filename of this manifest to GLnexus along with the `--list` flag, instead of the individual gVCF filenames.
-
 For large projects GLnexus is designed to utilize a powerful server flat-out, but several additional tricks are needed to achieve that, documented on [[Performance]].
+
+If you have too many gVCFs to enumerate on the command line, you can make a manifest file with one gVCF filename per line. Then pass the filename of this manifest to GLnexus along with the `--list` flag, instead of the individual gVCF filenames.
 
 `glnexus_cli` does not use index files for the input gVCFs. If you need to process only a few selected genomic ranges, then it may be advantageous to slice your gVCFs beforehand.
 
