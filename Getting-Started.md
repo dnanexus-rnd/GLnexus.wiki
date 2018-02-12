@@ -37,7 +37,7 @@ You could put `glnexus_cli`, `bcftools`, and `bgzip` in a shell pipeline to auto
 
 To process gVCFs from other variant callers, change the `--config` flag appropriately; see [[Configuration]]
 
-`glnexus_cli` leaves behind a subdirectory `GLnexus.DB` used for external sorting of the gVCF data. You can delete this directory when you're done.
+`glnexus_cli` leaves behind a subdirectory `GLnexus.DB` used for external sorting of the gVCF data. You can delete this directory when you're done; `glnexus_cli` currently has no way to do anything further with it.
 
 ### Scaling up
 
