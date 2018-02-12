@@ -22,7 +22,8 @@ The `glnexus_cli` executable consumes the gVCF files, and a three-column BED fil
 
 ```
 echo -e "chr21\t0\t48129895" > hg19_chr21.bed
-./glnexus_cli --config DeepVariant --bed hg19_chr21.bed dv_platinum6_chr21_gvcf/*.gvcf.gz > dv_platinum6_chr21.bcf
+./glnexus_cli --config DeepVariant --bed hg19_chr21.bed \
+    dv_platinum6_chr21_gvcf/*.gvcf.gz > dv_platinum6_chr21.bcf
 ```
 
 This should take just a minute or so. `glnexus_cli` emits an uncompressed, multi-sample BCF stream to its standard output. We can use `bcftools` to convert this BCF to bgzip VCF:
