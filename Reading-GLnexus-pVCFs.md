@@ -33,7 +33,7 @@ P | Partial data | input only partially covered this genome position
 D | Depth | read depth too low to call
 – | deletion | sample carries a deletion allele that couldn't be unified into this site; there may be more information in overlapping monoallelic site(s).
 L | Lost allele | ^ but other than deletion allele
-U | Unphased variants | sample carries multiple non-overlapping variants at this position, whose phase is not known, so the diploid genotype cannot be called safely. There may be more information in overlapping monoallelic site(s).
-O | Overlapping variants | sample carries multiple overlapping variants at this position, so the diploid genotype cannot be called safely. There may be more information in overlapping monoallelic site(s).
+U | Unphased variants | sample carries multiple non-overlapping variants at this position*, whose phase is not known, so the diploid genotype cannot be called safely. There may be more information in overlapping monoallelic site(s).
+O | Overlapping variants | sample carries multiple overlapping variants at this position, so the diploid genotype cannot be called safely. (GLnexus does deal with several common, but not all, cases of overlapping variants output by gVCF callers.) There may be more information in overlapping monoallelic site(s).
 1 | monoallelic | this is a monoallelic site; no assertion about presence/absence of any allele here
 
