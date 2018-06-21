@@ -35,7 +35,7 @@ zless dv_platinum6_chr21.vcf.gz
 
 You could put `glnexus_cli`, `bcftools`, and `bgzip` in a shell pipeline to automate the format conversion (but see [[Performance]]).
 
-To process gVCFs from other variant callers, change the `--config` flag appropriately; see [[Configuration]]
+To process gVCFs from other variant callers, change the `--config` flag appropriately; run `glnexus_cli -h` to list the available configuration presets. (TODO: describe bespoke configuration YML files)
 
 `glnexus_cli` leaves behind a subdirectory `GLnexus.DB` used for external sorting of the gVCF data. You can delete this directory when you're done; `glnexus_cli` currently has no way to do anything further with it.
 
@@ -78,7 +78,7 @@ dx find data --brief --folder dv_platinum6_chr21_gvcf/ | dx upload -o platinum6_
 dx run GLnexus -i config=DeepVariant -i bed_ranges_to_genotype=hg19_chr21.bed -i output_name=dv_platinum6_chr21 -i gvcf_manifest=platinum6_gvcfs.txt
 ```
 
-To process gVCFs from other variant callers, change the `config` input appropriately; see [[Configuration]]
+To process gVCFs from other variant callers, change the `config` input appropriately.
 
 The source code for this applet is in this repository under [cli/dxapplet](https://github.com/dnanexus-rnd/GLnexus/tree/master/cli/dxapplet). Beyond this little applet wrapping the open-source executable, we have a cloud-native framework for GLnexus enabling giant projects to scale out on many compute nodes, and reprocess incrementally as new samples are sequenced. Contact the DNAnexus science team to discuss such requirements. (The open-source version produces identical scientific results.)
 
