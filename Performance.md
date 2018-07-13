@@ -1,7 +1,8 @@
 GLnexus is a multithreaded C++ program designed to utilize powerful servers flat-out. Here are tips for achieving the intended performance characteristics. They are all important, so please make sure to check each one if you're doing a big project, and most especially if you're benchmarking.
 
-- Install the [jemalloc](http://jemalloc.net/) memory allocator and inject it into GLnexus at runtime, by setting `LD_PRELOAD` as described [here](https://github.com/jemalloc/jemalloc/wiki/Getting-Started). 
-  - There's a [trick](https://github.com/jemalloc/jemalloc/issues/388) to double-check jemalloc's injection by setting `MALLOC_CONF` to garbage.
+- Install the [jemalloc](http://jemalloc.net/) memory allocator and inject it into GLnexus at runtime, by setting `LD_PRELOAD` as described [here](https://github.com/jemalloc/jemalloc/wiki/Getting-Started).
+  - On Debian/Ubuntu, install `libjemalloc-dev` and set `LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so`
+  - This is so important that `glnexus_cli` displays a warning if jemalloc is absent.
 - The working directory should be on a local SSD, as it's used intensively for external data sorting and scanning.
 - The program detects the host's threads and memory and tries to use all of it. We need to make this configurable.
 - We deploy on servers with up to 32 hardware threads (16 cores), and have not yet tuned its scalability much beyond that.
