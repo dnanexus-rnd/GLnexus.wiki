@@ -4,7 +4,7 @@ GLnexus is a multithreaded C++ program designed to utilize powerful servers flat
   - On Debian/Ubuntu, install `libjemalloc-dev` and set `LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so`
   - This is so important that `glnexus_cli` displays a warning if jemalloc is absent.
 - The working directory should be on a local SSD, as it's used intensively for external data sorting and scanning.
-- The program detects the host's threads and memory and tries to use all of it. We need to make this configurable.
+- The program detects the host's threads and memory and tries to use all of it by default. This can be overridden with command-line options for memory and thread budgets (see `glnexus_cli -h`)
 - We deploy on servers with up to 32 hardware threads (16 cores), and have not yet tuned its scalability much beyond that.
 - If the host has multiple NUMA nodes, use `numactl --interleave=all` to avoid skewed allocation on one node. [TMI here](https://blog.jcole.us/2010/09/28/mysql-swap-insanity-and-the-numa-architecture/)
 - Piping the pVCF output stream to a single-threaded compression program might create a throughput bottleneck. We use a [multithreaded bgzip program](https://github.com/dnanexus-rnd/GLnexus/blob/master/cli/dxapplet/resources/usr/local/bin/bgzip) which can be invoked like `bgzip -@ $(nproc)`
