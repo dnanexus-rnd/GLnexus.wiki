@@ -4,7 +4,7 @@ For this exercise, we'll use GLnexus to merge gVCFs representing chromosome 21 f
 
 ### Build GLnexus
 
-Follow the [README](https://github.com/dnanexus-rnd/GLnexus/blob/master/README.md) instructions to build GLnexus. The `glnexus_cli` executable is statically linked, so it doesn't need to be installed in any particular location. Here, we'll assume you've copied it to a working directory for this exercise.
+Follow the [README](https://github.com/dnanexus-rnd/GLnexus/blob/master/README.md) instructions to obtain or build GLnexus. The `glnexus_cli` executable is statically linked, so it doesn't need to be installed in any particular location. Here, we'll assume you've copied it to a working directory for this exercise.
 
 Additionally, have `tabix` and `bcftools` installed.
 
