@@ -22,7 +22,7 @@ Let's briefly mention possible alternatives to the approach we selected. Instead
 
 Spirited debate about how to represent the tricky overlapping cases [continues](https://github.com/samtools/hts-specs/issues/437) in the community.
 
-### Minimized allele IDs
+### "Minimal" allele IDs
 
 To ameliorate the inconvenience of the padded allele representation discussed above, GLnexus sets the ID (column 3) in the pVCF output to a semicolon-separated list of allele IDs with the form "CHROM_minPOS_minREF_minALT", providing the minimal (unpadded) form of each of the site's ALT alleles. For example,
 
