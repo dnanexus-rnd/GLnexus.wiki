@@ -20,6 +20,18 @@ Empirically, monoallelic sites tend to comprise <1% of the pVCF and most of them
 
 Let's briefly mention possible alternatives to the approach we selected. Instead of generating monoallelic sites only from alleles that don't cleanly unify, we could represent all deletions and MNPs in monoallelic sites. This would treat them more uniformly, and avoid complicating the simpler alleles, but it would reduce the completeness of the conveniently partitioned sites and genotypes. Second, we could take this to the extreme and simply represent all alleles, including the reference, in the monoallelic style ([further reading](http://lh3.github.io/2015/02/23/the-unary-representation-of-variants)). This more revolutionary approach wouldn't be palatable to our downstream users for the time being.
 
+Spirited debate about how to represent the tricky overlapping cases [continues](https://github.com/samtools/hts-specs/issues/437) in the community.
+
+### Minimized allele IDs
+
+To ameliorate the inconvenience of the padded allele representation discussed above, GLnexus sets the ID (column 3) in the pVCF output to a semicolon-separated list of allele IDs with the form "CHROM_minPOS_minREF_minALT", providing the minimal (unpadded) form of each of the site's ALT alleles. For example,
+
+```
+#CHROM  POS             ID                                              REF     ALT
+chr12   111814329       chr12_111814329_AGAGT_A;chr12_111814332_G_A     AGAGT   A,AGAAT
+```
+
+The second ALT allele is a simple G>A SNV, but it's padded to AGAGT>AGAAT in the joint site because of the overlapping deletion. The corresponding ID provides the minimal representation, which is much easier to recognize as a SNV and search for in the file. Note that the minimal POS, REF, and ALT can *all* differ from the padded form.
 
 ### Reasons for No Call
 
