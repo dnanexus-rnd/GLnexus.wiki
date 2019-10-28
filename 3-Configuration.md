@@ -1,4 +1,4 @@
-Most users should [get started](https://github.com/dnanexus-rnd/GLnexus/wiki/Getting-Started) using one of the several configuration "presets" available for `glnexus_cli --config XXX`. See `glnexus_cli --help` for the available list. GLnexus displays its effective configuration on the console log and in the output pVCF header.
+Most users should [get started](https://github.com/dnanexus-rnd/GLnexus/wiki/Getting-Started) using one of the several configuration "presets" written for various gVCF variant callers, supplied to `glnexus_cli --config XXX`. See `glnexus_cli --help` for the available list. GLnexus displays its effective configuration on the console log and in the output pVCF header.
 
 The configuration presets are hard-coded in [cli_utils.cc](https://github.com/dnanexus-rnd/GLnexus/blob/master/src/cli_utils.cc). The remainder of this page documents how to customize the configuration, if needed.
 
