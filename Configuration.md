@@ -88,7 +88,7 @@ The genotyper configuration controls genotype revision and many details of calcu
 * **squeeze (true/false):** if true, suppress usually-unnecessary QC detail from output to reduce its size.
   * In entries indicating zero non-reference reads (AD=*,0), report only GT and DP, rounding DP down to a power of two; leave all other FORMAT fields missing.
   * Speeds up the genotyper since it does not spend time calculating these QC values.
-  * Use alone or in tandem with [spVCF](https://github.com/mlin/spVCF).
+  * Use alone or in a pipeline to [spVCF](https://github.com/mlin/spVCF).
 * **more_PL (true/false):** if true, include PL values from reference bands and other cases omitted by default; also populate uninformative PL entries with 0 or 990 instead of missing values.
   * This extra detail can be useful for downstream tools requiring 100.0% of PL values populated.
   * But it inflates and slows down the output for marginal gain of useful information.
