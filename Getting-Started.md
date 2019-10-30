@@ -33,9 +33,9 @@ bcftools view dv_platinum6_chr21.bcf | bgzip -c > dv_platinum6_chr21.vcf.gz
 zless dv_platinum6_chr21.vcf.gz
 ```
 
-You could put `glnexus_cli`, `bcftools`, and `bgzip` in a shell pipeline to automate the format conversion (but see [Performance](https://github.com/dnanexus-rnd/GLnexus/wiki/4-Performance)).
+You could put `glnexus_cli`, `bcftools`, and `bgzip` in a shell pipeline to automate the format conversion (but see [[Performance]]).
 
-To process gVCFs from other variant callers, change the `--config` flag appropriately; run `glnexus_cli -h` to list the available configuration presets. (TODO: describe bespoke configuration YML files)
+To process gVCFs from other variant callers, change the `--config` flag appropriately; run `glnexus_cli -h` to list the available configuration presets. The [[Configuration]] page discusses customizing them if needed.
 
 `glnexus_cli` leaves behind a subdirectory `GLnexus.DB` used for external sorting of the gVCF data. You can delete this directory when you're done; `glnexus_cli` currently has no way to do anything further with it.
 
