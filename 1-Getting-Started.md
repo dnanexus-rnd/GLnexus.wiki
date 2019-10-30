@@ -33,7 +33,7 @@ bcftools view dv_platinum6_chr21.bcf | bgzip -c > dv_platinum6_chr21.vcf.gz
 zless dv_platinum6_chr21.vcf.gz
 ```
 
-You could put `glnexus_cli`, `bcftools`, and `bgzip` in a shell pipeline to automate the format conversion (but see [[Performance]]).
+You could put `glnexus_cli`, `bcftools`, and `bgzip` in a shell pipeline to automate the format conversion (but see [Performance](https://github.com/dnanexus-rnd/GLnexus/wiki/4-Performance)).
 
 To process gVCFs from other variant callers, change the `--config` flag appropriately; run `glnexus_cli -h` to list the available configuration presets. (TODO: describe bespoke configuration YML files)
 
@@ -41,7 +41,7 @@ To process gVCFs from other variant callers, change the `--config` flag appropri
 
 ### Scaling up
 
-For large projects GLnexus is designed to utilize a powerful server flat-out, but there are several [[Performance]] tuning tricks needed to achieve that.
+For large projects GLnexus is designed to utilize a powerful server flat-out, but there are several [Performance](https://github.com/dnanexus-rnd/GLnexus/wiki/4-Performance) tuning tricks needed to achieve that.
 
 If you have too many gVCFs to enumerate on the command line, you can make a manifest file with one gVCF filename per line. Then pass the filename of this manifest to GLnexus along with the `--list` flag, instead of the individual gVCF filenames.
 
