@@ -2,9 +2,11 @@ For this exercise, we'll use GLnexus to merge gVCFs representing chromosome 21 f
 
 ## On your computer
 
-### Build GLnexus
+### Obtain `glnexus_cli`
 
-Follow the [README](https://github.com/dnanexus-rnd/GLnexus/blob/master/README.md) instructions to obtain or build GLnexus. The `glnexus_cli` executable is statically linked, so it doesn't need to be installed in any particular location. Here, we'll assume you've copied it to a working directory for this exercise.
+* **static executable:** for modern Linux x86-64 hosts, download `glnexus_cli` from the [Releases](https://github.com/dnanexus-rnd/GLnexus/releases) page and `chmod +x glnexus_cli`
+* **docker image:** `docker pull` the image tag listed on the [Releases](https://github.com/dnanexus-rnd/GLnexus/releases) page
+* **from source:** see the [README](https://github.com/dnanexus-rnd/GLnexus/blob/master/README.md) instructions on compiling `glnexus_cli`
 
 Additionally, have `tabix` and `bcftools` installed.
 
@@ -18,7 +20,7 @@ curl -s https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/data/dv_plat
 
 ### Run GLnexus
 
-The `glnexus_cli` executable consumes the gVCF files, and a three-column BED file giving the genomic ranges to analyze. For exomes, the BED file might contain the exome capture targets with some padding, while for WGS you can just give the full-length chromosomes. 
+The `glnexus_cli` executable consumes the gVCF files, and a three-column BED file giving the genomic ranges to analyze. For exomes, the BED file might contain the exome capture targets with some padding, while for WGS you can just give the full-length chromosomes.
 
 ```
 echo -e "chr21\t0\t48129895" > hg19_chr21.bed
@@ -26,11 +28,17 @@ echo -e "chr21\t0\t48129895" > hg19_chr21.bed
     dv_platinum6_chr21_gvcf/*.gvcf.gz > dv_platinum6_chr21.bcf
 ```
 
+It's most efficient to provide the BED file with desired regions if possible, but you can omit it to process all contigs listed in the gVCF headers. For example with Docker:
+
+```
+docker run --rm -i -v $(pwd)/dv_platinum6_chr21_gvcf/:/in quay.io/mlin/glnexus:vX.Y.Z \
+    bash -c 'glnexus_cli --config DeepVariant in/*.gvcf.gz' > dv_platinum6_chr21.bcf
+```
+
 This should take just a minute or so. `glnexus_cli` emits an uncompressed, multi-sample BCF stream to its standard output. We can use `bcftools` to convert this BCF to bgzip VCF:
 
 ```
-bcftools view dv_platinum6_chr21.bcf | bgzip -c > dv_platinum6_chr21.vcf.gz
-zless dv_platinum6_chr21.vcf.gz
+bcftools view dv_platinum6_chr21.bcf | bgzip -@ 4 -c > dv_platinum6_chr21.vcf.gz
 ```
 
 You could put `glnexus_cli`, `bcftools`, and `bgzip` in a shell pipeline to automate the format conversion (but see [[Performance]]).
@@ -41,11 +49,11 @@ To process gVCFs from other variant callers, change the `--config` flag appropri
 
 ### Scaling up
 
-For large projects GLnexus is designed to utilize a powerful server flat-out, but there are several [Performance](https://github.com/dnanexus-rnd/GLnexus/wiki/4-Performance) tuning tricks needed to achieve that.
+For large projects GLnexus is designed to utilize a powerful server flat-out, but there are several [[Performance]] tuning tricks needed to achieve that.
 
 If you have too many gVCFs to enumerate on the command line, you can make a manifest file with one gVCF filename per line. Then pass the filename of this manifest to GLnexus along with the `--list` flag, instead of the individual gVCF filenames.
 
-`glnexus_cli` does not use index files for the input gVCFs. If you need to process only a few selected genomic ranges, then it may be advantageous to slice your gVCFs beforehand.
+`glnexus_cli` does not use tabix indices for the input gVCFs. If you need to process only a few selected genomic ranges, then it may be advantageous to slice your gVCFs beforehand.
 
 ## On DNAnexus
 
