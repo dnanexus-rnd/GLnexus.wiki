@@ -1,4 +1,4 @@
-Most users should [get started](https://github.com/dnanexus-rnd/GLnexus/wiki/1-Getting-Started) using one of the several configuration "presets" built-in for various gVCF variant callers, specified with `glnexus_cli --config XXX`. See `glnexus_cli --help` for the available list. GLnexus displays its effective configuration on the console log and in the output pVCF header.
+Most users should [get started](https://github.com/dnanexus-rnd/GLnexus/wiki/Getting-Started) using one of the several configuration "presets" built-in for various gVCF variant callers, specified with `glnexus_cli --config XXX`. See `glnexus_cli --help` for the available list. GLnexus displays its effective configuration on the console log and in the output pVCF header.
 
 The configuration presets are hard-coded in [cli_utils.cc](https://github.com/dnanexus-rnd/GLnexus/blob/master/src/cli_utils.cc). The remainder of this page documents how to customize the configuration, if needed.
 
@@ -66,7 +66,7 @@ The allele unifier configuration controls allele sensitivity and representation 
   * Increasing this will bias allele frequency estimates downwards (and conversely decreasing it biases upwards).
   * This affects the output genotypes only insofar as allele frequency estimates factor into revising them. In particular, it is *not* a hard threshold on output GQ.
   * Suggest setting equal to min_AQ2.
-* **monoallelic_sites_for_lost_alleles (true/false):** if false, suppress generation of "monoallelic" sites to capture alleles that don't unify cleanly into non-overlapping multi-allelic sites. See [Reading GLnexus pVCFs](https://github.com/dnanexus-rnd/GLnexus/wiki/2-Reading-GLnexus-pVCFs) for explanation.
+* **monoallelic_sites_for_lost_alleles (true/false):** if false, suppress generation of "monoallelic" sites to capture alleles that don't unify cleanly into non-overlapping multi-allelic sites. See [Reading GLnexus pVCFs](https://github.com/dnanexus-rnd/GLnexus/wiki/Reading-GLnexus-pVCFs) for explanation.
   * Recommend leaving this on, as the monoallelic sites may provide the only representation of certain alleles, and they're easily recognized by the FILTER field.
 * **max_alleles_per_site:** the maximum number of alleles to include in any one multiallelic site (counts the reference allele).
   * Alleles exceeding this threshold will be "kicked out" into monoallelic sites
