@@ -6,6 +6,7 @@ GLnexus is a multithreaded C++ program designed to utilize powerful servers flat
   - The prebuilt docker images should have jemalloc all set up by default.
 - The working directory should be on a local SSD, as it's used intensively for external data sorting and scanning.
 - The program detects the host's threads and memory and tries to use all of it by default. This can be overridden with command-line options for memory and thread budgets (see `glnexus_cli -h`)
+- Increase the [open file limit](https://linoxide.com/linux-how-to/03-methods-change-number-open-file-limit-linux/) using e.g. `ulimit -Sn 65536` in the same shell session preceding `glnexus_cli`. (It doesn't have to open all the gVCF files at once, but the RocksDB can exceed the typical default limit of 1,024 in large projects.)
 - We deploy on servers with up to 32 hardware threads (16 cores), and have not yet tuned its scalability much beyond that.
 - If the host has multiple NUMA nodes, use `numactl --interleave=all ./glnexus_cli ...` to avoid skewed allocation on one node. [TMI here](https://blog.jcole.us/2010/09/28/mysql-swap-insanity-and-the-numa-architecture/)
 - Piping the pBCF output stream through single-threaded postprocessing programs might bottleneck the throughput. For example if the pipeline includes `bgzip`, make sure to use a [recent version](https://github.com/samtools/htslib/) supporting multithreaded compression with e.g. `bgzip -@ 4`
