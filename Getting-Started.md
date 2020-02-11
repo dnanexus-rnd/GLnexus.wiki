@@ -1,6 +1,4 @@
-For this exercise, we'll use GLnexus to merge gVCFs representing chromosome 21 from the six public [Platinum Genomes](https://emea.illumina.com/platinumgenomes.html?langsel=/gb/).
-
-## On your computer
+For this exercise, we'll use GLnexus to merge gVCF files representing the *ALDH2* locus from the [2019 resequencing](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) of the 1000 Genomes Project phase 3 cohort (*N*=2,504). 
 
 ### Obtain `glnexus_cli`
 
@@ -12,10 +10,10 @@ Additionally, have `tabix` and `bcftools` installed.
 
 ### Download example gVCF
 
-In your working directory, download and extract example gVCFs we've generated from the Platinum Genomes BAMs on chromosome 21, using [DeepVariant 0.5.1](https://github.com/google/deepvariant). The download is 35MB.
+In your working directory, download and extract the 2,504 example gVCF files for the *ALDH2* locus, excerpted from a [whole-genome call set](https://www.biorxiv.org/content/10.1101/2020.02.10.942086v1) generated using [DeepVariant 0.8.0](https://github.com/google/deepvariant). The download is 93MB.
 
 ```
-curl -s https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/data/dv_platinum6_chr21_gvcf.tar | tar xv
+curl -LSs https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/data/dv_1000G_ALDH2_gvcf.tar | tar xv
 ```
 
 ### Run GLnexus
@@ -23,22 +21,22 @@ curl -s https://raw.githubusercontent.com/wiki/dnanexus-rnd/GLnexus/data/dv_plat
 The `glnexus_cli` executable consumes the gVCF files, and a three-column BED file giving the genomic ranges to analyze. For exomes, the BED file might contain the exome capture targets with some padding, while for WGS you can just give the full-length chromosomes.
 
 ```
-echo -e "chr21\t0\t48129895" > hg19_chr21.bed
-./glnexus_cli --config DeepVariant --bed hg19_chr21.bed \
-    dv_platinum6_chr21_gvcf/*.gvcf.gz > dv_platinum6_chr21.bcf
+echo -e "chr12\t111760000\t111820000" > ALDH2.bed
+./glnexus_cli --config DeepVariant --bed ALDH2.bed \
+    dv_1000G_ALDH2_gvcf/*.g.vcf.gz > dv_1000G_ALDH2.bcf
 ```
 
 It's most efficient to provide the BED file with desired regions if possible, but you can omit it to process all contigs listed in the gVCF headers. For example with Docker:
 
 ```
-docker run --rm -i -v $(pwd)/dv_platinum6_chr21_gvcf/:/in quay.io/mlin/glnexus:vX.Y.Z \
-    bash -c 'glnexus_cli --config DeepVariant in/*.gvcf.gz' > dv_platinum6_chr21.bcf
+docker run --rm -i -v $(pwd)/dv_1000G_ALDH2_gvcf:/in quay.io/mlin/glnexus:vX.Y.Z \
+    bash -c 'glnexus_cli --config DeepVariant /in/*.g.vcf.gz' > dv_1000G_ALDH2.bcf
 ```
 
-This should take just a minute or so. `glnexus_cli` emits an uncompressed, multi-sample BCF stream to its standard output. We can use `bcftools` to convert this BCF to bgzip VCF:
+This should take just a few minutes. `glnexus_cli` emits an uncompressed, multi-sample BCF stream to its standard output. We can use `bcftools` to convert this BCF to bgzip VCF:
 
 ```
-bcftools view dv_platinum6_chr21.bcf | bgzip -@ 4 -c > dv_platinum6_chr21.vcf.gz
+bcftools view dv_1000G_ALDH2.bcf | bgzip -@ 4 -c > dv_1000G_ALDH2.vcf.gz
 ```
 
 You could put `glnexus_cli`, `bcftools`, and `bgzip` in a shell pipeline to automate the format conversion (but see [[Performance]]).
